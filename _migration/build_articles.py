@@ -22,20 +22,41 @@ TEMPLATE = ROOT / "who-am-i-now-identity-after-disability" / "index.html"
 
 ARTICLES = [
     dict(slug="adjusting-to-a-new-disability", date="2026-11-28", date_label="November 28, 2026",
-         section="Adjusting to Disability", image="adjusting-to-a-new-disability",
+         section="Adjusting to Disability", image="adjusting-to-a-new-disability", next_step="first-move",
          alt="Illustration of a house blueprint. A dashed outline shows where the kitchen used to be, "
              "and a gold arrow points to the kitchen's new spot in a different room."),
     dict(slug="disability-grief-grieving-a-life-youre-still-living", date="2026-11-28", date_label="November 28, 2026",
-         section="Adjusting to Disability", image="disability-grief",
+         section="Adjusting to Disability", image="disability-grief", next_step="first-move",
          alt="Illustration of a dining table with two place settings. A solid chair sits at one end, "
              "and a dashed outline of a matching chair sits at the other."),
     dict(slug="how-to-accept-a-disability-without-pretending-youre-fine", date="2026-11-28", date_label="November 28, 2026",
-         section="Adjusting to Disability", image="accept-a-disability",
+         section="Adjusting to Disability", image="accept-a-disability", next_step="reset",
          alt="Illustration of a camera on a tripod, with a dashed arrow showing it turning toward "
              "a sunrise over green hills and a winding path."),
 ]
 
 e = lambda s: html.escape(s, quote=True)
+
+NEXT_STEPS = {
+    "first-move": '<strong>Free first step:</strong> <a class="text-link" href="/first-move/">The First Move</a>, three short tools, about 15 minutes in all.',
+    "reset": '<strong>Ready to rebuild with others?</strong> See the <a class="text-link" href="/programs/">3-Day Reinvention Reset</a>: three days, live on Zoom, peer-led, camera optional.',
+}
+
+# Related reading shown after each article (outside the approved text). The current page is skipped.
+RELATED = [
+    ("/adjusting-to-a-new-disability/", "Somebody Moved the Kitchen: Adjusting to a New Disability"),
+    ("/disability-grief-grieving-a-life-youre-still-living/", "Disability Grief: Why You Grieve a Life You're Still Living"),
+    ("/how-to-accept-a-disability-without-pretending-youre-fine/", "How to Accept a Disability Without Pretending You're Fine"),
+    ("/who-am-i-now-identity-after-disability/", "Who Am I Now? Rebuilding Your Identity After Vision Loss or Disability"),
+    ("/disability-mindset-redefining-success-beyond-limitations/", "Beyond Limitations: Redefining Success After Disability Changes Everything"),
+]
+
+
+def related_box(slug):
+    items = "".join(f'<li><a class="text-link" href="{u}">{e(t)}</a></li>' for u, t in RELATED if u != f"/{slug}/")
+    return (f'<aside class="callout related-box" aria-labelledby="related-title" style="margin:2rem 0">'
+            f'<h2 id="related-title" style="font-size:1.15rem;margin:0 0 .5rem">Keep reading</h2><ul style="margin:0">{items}</ul></aside>')
+
 
 
 def inline(text):
@@ -144,9 +165,11 @@ for a in ARTICLES:
 <section class="block" style="padding-top:24px">
   <div class="wrap">
     <div class="article-hero-img"><picture><source type="image/webp" srcset="/assets/resources/{a["image"]}-600.webp 600w, /assets/resources/{a["image"]}.webp 1200w" sizes="(max-width: 760px) 100vw, 760px"><img fetchpriority="high" width="1200" height="630" src="/assets/resources/{a["image"]}.jpg" alt="{e(a["alt"])}" loading="eager" decoding="async"></picture></div>
+    <p class="callout next-step" style="margin:0 0 2rem">{NEXT_STEPS[a["next_step"]]}</p>
     <div class="article-body">
 {body}
     </div>
+    {related_box(a["slug"])}
     <p class="article-disclaimer">Peer-led education written by Shay Edmonds. It is not therapy, medical care, or crisis support. If you are in crisis, call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>. <a href="/resources/">See more resources</a> or <a href="/first-move/">start with Your First Move</a>.</p>
   </div>
 </section>
