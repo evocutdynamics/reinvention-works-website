@@ -21,15 +21,15 @@ PROD = "https://reinventionworksonline.com"
 TEMPLATE = ROOT / "who-am-i-now-identity-after-disability" / "index.html"
 
 ARTICLES = [
-    dict(slug="adjusting-to-a-new-disability", date="2026-12-01", date_label="December 1, 2026",
+    dict(slug="adjusting-to-a-new-disability", date="2026-11-28", date_label="November 28, 2026",
          section="Adjusting to Disability", image="adjusting-to-a-new-disability",
          alt="Illustration of a house blueprint. A dashed outline shows where the kitchen used to be, "
              "and a gold arrow points to the kitchen's new spot in a different room."),
-    dict(slug="disability-grief-grieving-a-life-youre-still-living", date="2026-12-01", date_label="December 1, 2026",
+    dict(slug="disability-grief-grieving-a-life-youre-still-living", date="2026-11-28", date_label="November 28, 2026",
          section="Adjusting to Disability", image="disability-grief",
          alt="Illustration of a dining table with two place settings. A solid chair sits at one end, "
              "and a dashed outline of a matching chair sits at the other."),
-    dict(slug="how-to-accept-a-disability-without-pretending-youre-fine", date="2026-12-01", date_label="December 1, 2026",
+    dict(slug="how-to-accept-a-disability-without-pretending-youre-fine", date="2026-11-28", date_label="November 28, 2026",
          section="Adjusting to Disability", image="accept-a-disability",
          alt="Illustration of a camera on a tripod, with a dashed arrow showing it turning toward "
              "a sunrise over green hills and a winding path."),
@@ -102,7 +102,9 @@ for a in ARTICLES:
     # JSON-LD exactly as approved, plus the featured image so the article is eligible for rich results.
     ld = json.loads(json.dumps(seo["jsonld"]))
     post = next(x for x in ld if x["@type"] == "BlogPosting")
-    assert post["datePublished"] == a["date"] and post["url"] == url
+    assert post["url"] == url
+    # Publish date can differ from the planned date in the SEO file ("change freely").
+    post["datePublished"] = post["dateModified"] = a["date"]
     post["image"] = img
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{PROD}/"},
