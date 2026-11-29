@@ -126,6 +126,10 @@ for a in ARTICLES:
     assert post["url"] == url
     # Publish date can differ from the planned date in the SEO file ("change freely").
     post["datePublished"] = post["dateModified"] = a["date"]
+    # Match the About page's Person record for the same @id (Shay chose this title, Nov 28).
+    for x in ld:
+        if x["@type"] == "Person":
+            x["jobTitle"] = "Founder & Lead Facilitator"
     post["image"] = img
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{PROD}/"},
