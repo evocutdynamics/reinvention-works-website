@@ -400,3 +400,26 @@ details.more[open] summary{margin-bottom:.8rem}
 .hero-v2 .btn-ghost{color:#fff;border-color:#fff}.hero-v2 .btn-ghost:hover{background:#fff;color:var(--sapphire)}
 .path-extra{margin:1.6rem 0 0;padding:16px 20px;border-left:4px solid var(--teal);background:var(--paper);font-size:1.05rem}
 .block.alt .path-extra{background:#fff}
+
+/* 2026-11-28 Larger buttons, stronger focus outline, pilot panel at the top of the home page */
+.btn{font-size:1.125rem;padding:1.05rem 1.7rem;min-height:56px;border-width:2px}
+.btn-lg{font-size:1.25rem;padding:1.15rem 2rem;min-height:62px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.nav .btn{font-size:1rem;min-height:48px}
+.cc .btn,.step .step-cta .btn{font-size:1rem;min-height:48px}
+.btn:focus-visible,a.text-link:focus-visible{outline:4px solid var(--teal);outline-offset:4px;box-shadow:0 0 0 8px rgba(255,255,255,.9)}
+.on-dark .btn:focus-visible,.page-hero .btn:focus-visible,.hero .btn:focus-visible,.on-dark a:focus-visible,.page-hero a:focus-visible{outline:4px solid #fff;outline-offset:4px;box-shadow:0 0 0 8px var(--sapphire-2)}
+.hero-pilot{margin-top:1.2rem;padding:18px 22px 22px;border:2px solid var(--gold);border-radius:var(--r);background:rgba(20,42,74,.88)}
+.hero-pilot-tag{display:inline-block;margin:0 0 .7rem;padding:.3rem .8rem;background:var(--gold);color:var(--sapphire-2);font:900 .95rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;border-radius:var(--r)}
+.hero-v2 .hero-pilot .hero-offer{margin:0;color:#fff;font-size:1.12rem}
+.hero-v2 .hero-pilot .btn-row{margin-top:1rem}
+.hero-v2 .wrap{padding-top:44px;padding-bottom:52px}
+.hero-v2 h1{margin-bottom:.35em}
+.hero-v2 .lede{margin-bottom:0}
+@media(max-width:900px){.hero-v2 .wrap{padding-top:24px;padding-bottom:32px}.hero-pilot{padding:14px 16px 18px}.hero-pilot .btn{width:100%;justify-content:center}}
+.hero-v2 .hero-pilot-tag{color:var(--sapphire-2);margin-bottom:.5rem}
+.hero-v2 .wrap{padding-top:26px;padding-bottom:44px}
+.hero-v2 .hero-tag{margin-bottom:.5rem}
+.hero-pilot{margin-top:.9rem;padding:14px 20px 18px}
+.hero-v2 .hero-pilot .btn-row{margin-top:.8rem}
+.btn-lg{min-height:58px;padding:1rem 2rem}
+@media(max-width:900px){.hero-v2 .wrap{padding-top:14px;padding-bottom:28px}.hero-v2 .hero-tag{margin-bottom:.35rem}.hero-v2 .lede{font-size:1.06rem}.hero-pilot{margin-top:.7rem;padding:12px 14px 16px}.hero-v2 .hero-pilot .hero-offer{font-size:1rem;line-height:1.45}}
