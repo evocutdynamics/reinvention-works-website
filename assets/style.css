@@ -440,3 +440,10 @@ details.more[open] summary{margin-bottom:.8rem}
 .post-ph{display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:22px;background:var(--sapphire);background-image:radial-gradient(circle at 85% 20%,rgba(212,165,116,.35) 0,rgba(212,165,116,0) 45%)}
 .post-ph span{align-self:flex-start;padding:.25rem .7rem;background:var(--gold);color:var(--sapphire-2);font:900 .8rem/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;border-radius:var(--r)}
 .post-ph b{font:900 2rem/1.1 var(--display);color:#fff}
+
+/* 2026-11-28 Beta fixes: reveal no longer hides content (automated checkers read hidden text as a contrast failure); reflow at 320px */
+.rw-reveal [data-reveal]{opacity:1;transform:translateY(14px);transition:transform .5s ease}
+.rw-reveal [data-reveal].in{transform:none}
+@media(max-width:900px){.cards,.cards.two,.featured-posts{grid-template-columns:minmax(0,1fr)}}
+.card,.step,.post-body{overflow-wrap:anywhere}
+@media(max-width:560px){.resource-tools label{display:block;width:100%}.resource-tools input,.resource-tools select{min-width:0;width:100%;max-width:100%}}
