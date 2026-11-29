@@ -423,3 +423,17 @@ details.more[open] summary{margin-bottom:.8rem}
 .hero-v2 .hero-pilot .btn-row{margin-top:.8rem}
 .btn-lg{min-height:58px;padding:1rem 2rem}
 @media(max-width:900px){.hero-v2 .wrap{padding-top:14px;padding-bottom:28px}.hero-v2 .hero-tag{margin-bottom:.35rem}.hero-v2 .lede{font-size:1.06rem}.hero-pilot{margin-top:.7rem;padding:12px 14px 16px}.hero-v2 .hero-pilot .hero-offer{font-size:1rem;line-height:1.45}}
+
+/* 2026-11-28 Resources: featured cards with images, thumbnails in the archive */
+.featured-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.post.post-card{padding:0;border:1px solid var(--line);border-top:4px solid var(--gold);background:#fff;border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.post.post-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,54,93,.14)}
+.post-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.post-card .post-body{padding:20px 22px 24px}
+.post-card h3{font-size:1.25rem;line-height:1.25}
+.post.has-thumb{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
+.post-thumb{width:150px;height:100px;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+.post[hidden]{display:none}
+@media(max-width:900px){.featured-posts{grid-template-columns:1fr;gap:22px}}
+@media(max-width:560px){.post.has-thumb{grid-template-columns:96px 1fr;gap:14px}.post-thumb{width:96px;height:64px}}
+.post-card .post-body p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
