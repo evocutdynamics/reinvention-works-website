@@ -98,6 +98,10 @@ EPISODES = [
 RECORDED = [
     dict(show="The MISOGI Method", hosts="Jody B. Miller", date_label="November 19, 2026"),
     dict(show="Lethal Venom", hosts="Noah May", date_label="November 18, 2026"),
+    dict(show="Eyes and Lows", hosts="Vocal Point", date_label="November 11, 2026", by=True),
+    dict(show="Get Savvy: Demystifying Healthcare", hosts="Sandy Kibling", date_label="October 27, 2026"),
+    dict(show="Life Notes Uncovered", hosts="Ava Laurice", date_label="October 20, 2026"),
+    dict(show="The Person Behind the Position", hosts="Michael Chism", date_label="October 12, 2026"),
 ]
 # Booked recordings. When recorded, move to RECORDED.
 UPCOMING = [
