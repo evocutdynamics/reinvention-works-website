@@ -160,3 +160,16 @@
     if (window.gtag) window.gtag("event", "video_play", { video_title: title });
   });
 })();
+
+/* 2026-11-28 Scroll reveal for [data-reveal] blocks. Off for reduced-motion visitors and old browsers,
+   so content is never hidden unless this script is running and can show it again. */
+(function () {
+  var els = document.querySelectorAll("[data-reveal]");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  document.documentElement.classList.add("rw-reveal");
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();

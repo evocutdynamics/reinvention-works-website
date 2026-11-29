@@ -336,3 +336,114 @@ details.more[open] summary{margin-bottom:.8rem}
 .listen-links a:hover,.listen-links a:focus-visible{border-color:var(--gold-ink);text-decoration:underline}
 .listen{margin-top:1rem}.listen-label{display:block;font-weight:700;font-size:.95rem;color:var(--muted)}
 .listen .listen-links{margin-top:.4rem}
+
+/* 2026-11-28 Home photo refresh. Layout and photos only: every word, heading and link is unchanged. */
+.hero-v2{display:flex;flex-direction:column}
+.hero-v2::after{display:none}
+.hero-v2 .wrap{display:block;width:100%;padding-top:72px;padding-bottom:80px}
+.hero-v2 .hero-copy{max-width:540px}
+.hero-bg{display:block;position:absolute;inset:0 0 0 36%;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:right 20%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sapphire) 0,var(--sapphire) 12%,rgba(27,54,93,.9) 22%,rgba(27,54,93,0) 52%)}
+@media(min-width:901px){.hero-v2{min-height:clamp(620px,42vw,760px);justify-content:center}}
+@media(min-width:901px) and (max-width:1180px){.hero-v2 .hero-copy{max-width:48%}}
+@media(max-width:900px){
+  .hero-v2 .wrap{padding-top:28px;padding-bottom:36px}
+  .hero-v2 .hero-copy{max-width:none}
+  .hero-bg{position:relative;inset:auto}
+  .hero-bg::after{display:none}
+  .hero-bg img{aspect-ratio:1/1;height:auto}
+}
+.proof-v2{background:#fff;padding:40px 0}
+.proof-v2 .wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:44px;align-items:center}
+.proof-v2 .proof-items li{border-top:4px solid var(--gold);padding-top:14px}
+.proof-v2 .proof-quote{margin:0;background:var(--sapphire);border-left:6px solid var(--gold);padding:24px 26px;border-radius:var(--r)}
+.proof-v2 .proof-quote p{color:#fff;font-size:1.15rem}
+.proof-v2 .proof-quote figcaption{color:#E6ECF5}
+@media(max-width:1000px){.proof-v2 .wrap{grid-template-columns:1fr;gap:26px}}
+.photo-split{grid-template-columns:1.05fr .95fr;align-items:center;gap:60px}
+.photo-split.photo-left{grid-template-columns:.95fr 1.05fr}
+.photo-frame{margin:0 16px 16px 0}
+.photo-frame img{width:100%;border-radius:var(--r);box-shadow:16px 16px 0 var(--gold)}
+.photo-left .photo-frame img{box-shadow:16px 16px 0 var(--teal)}
+.photo-small{max-width:440px;margin-top:1.4rem}
+.feature-band h2{margin-bottom:.5em}
+@media(max-width:900px){.photo-split,.photo-split.photo-left{grid-template-columns:1fr;gap:30px}.photo-frame{margin:0 10px 10px 0}.photo-frame img,.photo-left .photo-frame img{box-shadow:10px 10px 0 var(--gold)}}
+.what-cards .card,.path-3 .step{transition:transform .2s,box-shadow .2s}
+.what-cards .card:hover,.path-3 .step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,54,93,.14)}
+/* Sections ease in as they scroll into view. Only when site.js turns it on, and never for visitors who ask for reduced motion. */
+.rw-reveal [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rw-reveal [data-reveal].in{opacity:1;transform:none}
+@media print{.rw-reveal [data-reveal]{opacity:1;transform:none}}
+
+/* 2026-11-28 Photo on the sapphire band at the top of inner pages. Text is unchanged. */
+.ph-photo{position:relative;overflow:hidden}
+.ph-photo .wrap{position:relative;z-index:1}
+.ph-bg{display:block;position:absolute;inset:0 0 0 56%;z-index:0}
+.ph-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center 30%)}
+.ph-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sapphire) 0,rgba(27,54,93,.85) 14%,rgba(27,54,93,0) 46%)}
+@media(min-width:901px){.ph-photo{min-height:440px;display:flex;align-items:center}.ph-photo .wrap{width:100%}.ph-photo .wrap>*{max-width:min(600px,52%)!important}}
+@media(max-width:900px){
+  .ph-photo{padding-bottom:0}
+  .ph-bg{position:relative;inset:auto;margin-top:36px}
+  .ph-bg::after{display:none}
+  .ph-bg img{aspect-ratio:3/2;height:auto}
+}
+
+/* 2026-11-28 Release 2 refinements */
+.hero-v2 h1{font-size:clamp(2.1rem,4.6vw,3.5rem)}
+.hero-v2 .hero-copy{max-width:600px}
+.hero-bg{inset:0 0 0 40%}
+.hero-bg::after{background:linear-gradient(90deg,var(--sapphire) 0,var(--sapphire) 16%,rgba(27,54,93,.9) 27%,rgba(27,54,93,0) 55%)}
+@media(max-width:900px){.hero-bg{inset:auto}}
+.hero-alt{margin:1rem 0 0;font-size:1rem}
+.hero-v2 .btn-ghost{color:#fff;border-color:#fff}.hero-v2 .btn-ghost:hover{background:#fff;color:var(--sapphire)}
+.path-extra{margin:1.6rem 0 0;padding:16px 20px;border-left:4px solid var(--teal);background:var(--paper);font-size:1.05rem}
+.block.alt .path-extra{background:#fff}
+
+/* 2026-11-28 Larger buttons, stronger focus outline, pilot panel at the top of the home page */
+.btn{font-size:1.125rem;padding:1.05rem 1.7rem;min-height:56px;border-width:2px}
+.btn-lg{font-size:1.25rem;padding:1.15rem 2rem;min-height:62px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.nav .btn{font-size:1rem;min-height:48px}
+.cc .btn,.step .step-cta .btn{font-size:1rem;min-height:48px}
+.btn:focus-visible,a.text-link:focus-visible{outline:4px solid var(--teal);outline-offset:4px;box-shadow:0 0 0 8px rgba(255,255,255,.9)}
+.on-dark .btn:focus-visible,.page-hero .btn:focus-visible,.hero .btn:focus-visible,.on-dark a:focus-visible,.page-hero a:focus-visible{outline:4px solid #fff;outline-offset:4px;box-shadow:0 0 0 8px var(--sapphire-2)}
+.hero-pilot{margin-top:1.2rem;padding:18px 22px 22px;border:2px solid var(--gold);border-radius:var(--r);background:rgba(20,42,74,.88)}
+.hero-pilot-tag{display:inline-block;margin:0 0 .7rem;padding:.3rem .8rem;background:var(--gold);color:var(--sapphire-2);font:900 .95rem/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;border-radius:var(--r)}
+.hero-v2 .hero-pilot .hero-offer{margin:0;color:#fff;font-size:1.12rem}
+.hero-v2 .hero-pilot .btn-row{margin-top:1rem}
+.hero-v2 .wrap{padding-top:44px;padding-bottom:52px}
+.hero-v2 h1{margin-bottom:.35em}
+.hero-v2 .lede{margin-bottom:0}
+@media(max-width:900px){.hero-v2 .wrap{padding-top:24px;padding-bottom:32px}.hero-pilot{padding:14px 16px 18px}.hero-pilot .btn{width:100%;justify-content:center}}
+.hero-v2 .hero-pilot-tag{color:var(--sapphire-2);margin-bottom:.5rem}
+.hero-v2 .wrap{padding-top:26px;padding-bottom:44px}
+.hero-v2 .hero-tag{margin-bottom:.5rem}
+.hero-pilot{margin-top:.9rem;padding:14px 20px 18px}
+.hero-v2 .hero-pilot .btn-row{margin-top:.8rem}
+.btn-lg{min-height:58px;padding:1rem 2rem}
+@media(max-width:900px){.hero-v2 .wrap{padding-top:14px;padding-bottom:28px}.hero-v2 .hero-tag{margin-bottom:.35rem}.hero-v2 .lede{font-size:1.06rem}.hero-pilot{margin-top:.7rem;padding:12px 14px 16px}.hero-v2 .hero-pilot .hero-offer{font-size:1rem;line-height:1.45}}
+
+/* 2026-11-28 Resources: featured cards with images, thumbnails in the archive */
+.featured-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+.post.post-card{padding:0;border:1px solid var(--line);border-top:4px solid var(--gold);background:#fff;border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.post.post-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,54,93,.14)}
+.post-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.post-card .post-body{padding:20px 22px 24px}
+.post-card h3{font-size:1.25rem;line-height:1.25}
+.post.has-thumb{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
+.post-thumb{width:150px;height:100px;object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+.post[hidden]{display:none}
+@media(max-width:900px){.featured-posts{grid-template-columns:1fr;gap:22px}}
+@media(max-width:560px){.post.has-thumb{grid-template-columns:96px 1fr;gap:14px}.post-thumb{width:96px;height:64px}}
+.post-card .post-body p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.post-ph{display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;padding:22px;background:var(--sapphire);background-image:radial-gradient(circle at 85% 20%,rgba(212,165,116,.35) 0,rgba(212,165,116,0) 45%)}
+.post-ph span{align-self:flex-start;padding:.25rem .7rem;background:var(--gold);color:var(--sapphire-2);font:900 .8rem/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;border-radius:var(--r)}
+.post-ph b{font:900 2rem/1.1 var(--display);color:#fff}
+
+/* 2026-11-28 Beta fixes: reveal no longer hides content (automated checkers read hidden text as a contrast failure); reflow at 320px */
+.rw-reveal [data-reveal]{opacity:1;transform:translateY(14px);transition:transform .5s ease}
+.rw-reveal [data-reveal].in{transform:none}
+@media(max-width:900px){.cards,.cards.two,.featured-posts{grid-template-columns:minmax(0,1fr)}}
+.card,.step,.post-body{overflow-wrap:anywhere}
+@media(max-width:560px){.resource-tools label{display:block;width:100%}.resource-tools input,.resource-tools select{min-width:0;width:100%;max-width:100%}}
