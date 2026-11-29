@@ -375,3 +375,17 @@ details.more[open] summary{margin-bottom:.8rem}
 .rw-reveal [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .rw-reveal [data-reveal].in{opacity:1;transform:none}
 @media print{.rw-reveal [data-reveal]{opacity:1;transform:none}}
+
+/* 2026-11-28 Photo on the sapphire band at the top of inner pages. Text is unchanged. */
+.ph-photo{position:relative;overflow:hidden}
+.ph-photo .wrap{position:relative;z-index:1}
+.ph-bg{display:block;position:absolute;inset:0 0 0 56%;z-index:0}
+.ph-bg img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center 30%)}
+.ph-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sapphire) 0,rgba(27,54,93,.85) 14%,rgba(27,54,93,0) 46%)}
+@media(min-width:901px){.ph-photo{min-height:440px;display:flex;align-items:center}.ph-photo .wrap{width:100%}.ph-photo .wrap>*{max-width:min(600px,52%)!important}}
+@media(max-width:900px){
+  .ph-photo{padding-bottom:0}
+  .ph-bg{position:relative;inset:auto;margin-top:36px}
+  .ph-bg::after{display:none}
+  .ph-bg img{aspect-ratio:3/2;height:auto}
+}
