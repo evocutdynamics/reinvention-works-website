@@ -389,3 +389,14 @@ details.more[open] summary{margin-bottom:.8rem}
   .ph-bg::after{display:none}
   .ph-bg img{aspect-ratio:3/2;height:auto}
 }
+
+/* 2026-11-28 Release 2 refinements */
+.hero-v2 h1{font-size:clamp(2.1rem,4.6vw,3.5rem)}
+.hero-v2 .hero-copy{max-width:600px}
+.hero-bg{inset:0 0 0 40%}
+.hero-bg::after{background:linear-gradient(90deg,var(--sapphire) 0,var(--sapphire) 16%,rgba(27,54,93,.9) 27%,rgba(27,54,93,0) 55%)}
+@media(max-width:900px){.hero-bg{inset:auto}}
+.hero-alt{margin:1rem 0 0;font-size:1rem}
+.hero-v2 .btn-ghost{color:#fff;border-color:#fff}.hero-v2 .btn-ghost:hover{background:#fff;color:var(--sapphire)}
+.path-extra{margin:1.6rem 0 0;padding:16px 20px;border-left:4px solid var(--teal);background:var(--paper);font-size:1.05rem}
+.block.alt .path-extra{background:#fff}
