@@ -336,3 +336,42 @@ details.more[open] summary{margin-bottom:.8rem}
 .listen-links a:hover,.listen-links a:focus-visible{border-color:var(--gold-ink);text-decoration:underline}
 .listen{margin-top:1rem}.listen-label{display:block;font-weight:700;font-size:.95rem;color:var(--muted)}
 .listen .listen-links{margin-top:.4rem}
+
+/* 2026-11-28 Home photo refresh. Layout and photos only: every word, heading and link is unchanged. */
+.hero-v2{display:flex;flex-direction:column}
+.hero-v2::after{display:none}
+.hero-v2 .wrap{display:block;width:100%;padding-top:72px;padding-bottom:80px}
+.hero-v2 .hero-copy{max-width:540px}
+.hero-bg{display:block;position:absolute;inset:0 0 0 36%;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:right 20%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sapphire) 0,var(--sapphire) 12%,rgba(27,54,93,.9) 22%,rgba(27,54,93,0) 52%)}
+@media(min-width:901px){.hero-v2{min-height:clamp(620px,42vw,760px);justify-content:center}}
+@media(min-width:901px) and (max-width:1180px){.hero-v2 .hero-copy{max-width:48%}}
+@media(max-width:900px){
+  .hero-v2 .wrap{padding-top:28px;padding-bottom:36px}
+  .hero-v2 .hero-copy{max-width:none}
+  .hero-bg{position:relative;inset:auto}
+  .hero-bg::after{display:none}
+  .hero-bg img{aspect-ratio:1/1;height:auto}
+}
+.proof-v2{background:#fff;padding:40px 0}
+.proof-v2 .wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:44px;align-items:center}
+.proof-v2 .proof-items li{border-top:4px solid var(--gold);padding-top:14px}
+.proof-v2 .proof-quote{margin:0;background:var(--sapphire);border-left:6px solid var(--gold);padding:24px 26px;border-radius:var(--r)}
+.proof-v2 .proof-quote p{color:#fff;font-size:1.15rem}
+.proof-v2 .proof-quote figcaption{color:#E6ECF5}
+@media(max-width:1000px){.proof-v2 .wrap{grid-template-columns:1fr;gap:26px}}
+.photo-split{grid-template-columns:1.05fr .95fr;align-items:center;gap:60px}
+.photo-split.photo-left{grid-template-columns:.95fr 1.05fr}
+.photo-frame{margin:0 16px 16px 0}
+.photo-frame img{width:100%;border-radius:var(--r);box-shadow:16px 16px 0 var(--gold)}
+.photo-left .photo-frame img{box-shadow:16px 16px 0 var(--teal)}
+.photo-small{max-width:440px;margin-top:1.4rem}
+.feature-band h2{margin-bottom:.5em}
+@media(max-width:900px){.photo-split,.photo-split.photo-left{grid-template-columns:1fr;gap:30px}.photo-frame{margin:0 10px 10px 0}.photo-frame img,.photo-left .photo-frame img{box-shadow:10px 10px 0 var(--gold)}}
+.what-cards .card,.path-3 .step{transition:transform .2s,box-shadow .2s}
+.what-cards .card:hover,.path-3 .step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(27,54,93,.14)}
+/* Sections ease in as they scroll into view. Only when site.js turns it on, and never for visitors who ask for reduced motion. */
+.rw-reveal [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rw-reveal [data-reveal].in{opacity:1;transform:none}
+@media print{.rw-reveal [data-reveal]{opacity:1;transform:none}}
