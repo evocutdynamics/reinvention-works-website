@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "python3 _migration/go_live.py --ci"
+  command = "python3 _migration/go_live.py --ci && python3 _migration/seo_guard.py"
 
 [[headers]]
   for = "/*"
@@ -81,6 +81,12 @@
   from = "/comments/feed/*"
   to = "/resources/"
   status = 301
+
+[[redirects]]
+  from = "/.claude/*"
+  to = "/404.html"
+  status = 404
+  force = true
 
 [[redirects]]
   from = "/_migration/*"
