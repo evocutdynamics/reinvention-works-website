@@ -261,3 +261,65 @@
   # Google Tag Manager containers, comma-separated (both wait for cookie consent via the consent default on every page).
   # GTM-MHQLTK6G holds GA4 G-R2H9HJ5858. GTM-K525Z26W added 2026-10-27 at Shay's request (no GA4 inside it yet).
   GTM_ID = "GTM-MHQLTK6G,GTM-K525Z26W"
+
+# 2026-11-30: competing articles merged into the strongest one in each group (CMO review)
+[[redirects]]
+  from = "/your-nervous-system-isnt-broken-its-desperately-trying-to-protect-you/"
+  to = "/your-nervous-system-isnt-broken-its-trying-to-save-your-life/"
+  status = 301
+
+[[redirects]]
+  from = "/your-nervous-system-isnt-broken-its-desperately-trying-to-protect-you"
+  to = "/your-nervous-system-isnt-broken-its-trying-to-save-your-life/"
+  status = 301
+
+[[redirects]]
+  from = "/stop-calling-it-self-sabotage-its-your-brains-protection-system-at-work/"
+  to = "/you-dont-self-sabotage-you-self-protect/"
+  status = 301
+
+[[redirects]]
+  from = "/stop-calling-it-self-sabotage-its-your-brains-protection-system-at-work"
+  to = "/you-dont-self-sabotage-you-self-protect/"
+  status = 301
+
+[[redirects]]
+  from = "/why-your-self-protection-is-not-self-sabotage/"
+  to = "/you-dont-self-sabotage-you-self-protect/"
+  status = 301
+
+[[redirects]]
+  from = "/why-your-self-protection-is-not-self-sabotage"
+  to = "/you-dont-self-sabotage-you-self-protect/"
+  status = 301
+
+[[redirects]]
+  from = "/the-hidden-prison-of-self-protection/"
+  to = "/you-dont-self-sabotage-you-self-protect/"
+  status = 301
+
+[[redirects]]
+  from = "/the-hidden-prison-of-self-protection"
+  to = "/you-dont-self-sabotage-you-self-protect/"
+  status = 301
+
+[[redirects]]
+  from = "/my-journey-to-mental-fitness/"
+  to = "/mental-fitness-how-to-be-mentally-fit/"
+  status = 301
+
+[[redirects]]
+  from = "/my-journey-to-mental-fitness"
+  to = "/mental-fitness-how-to-be-mentally-fit/"
+  status = 301
+
+[[redirects]]
+  from = "/the-power-of-starting-my-journey-to-overcoming-mental-barriers/"
+  to = "/start-before-youre-ready-why-your-mental-barriers-are-bullshit/"
+  status = 301
+
+[[redirects]]
+  from = "/the-power-of-starting-my-journey-to-overcoming-mental-barriers"
+  to = "/start-before-youre-ready-why-your-mental-barriers-are-bullshit/"
+  status = 301
+
