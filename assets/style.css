@@ -453,3 +453,6 @@ details.more[open] summary{margin-bottom:.8rem}
 .stage-list li{counter-increment:stage;border-left:4px solid var(--teal);padding-left:16px}
 .stage-list li::before{content:"Stage " counter(stage);display:block;font:800 .75rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .stage-list b{display:block;font-family:var(--display);color:var(--sapphire);font-size:1.1rem}
+
+/* 2026-11-30 Organizations: photo on the left on wide screens so it does not stack under the hero photo; text stays first for screen readers and phones */
+@media(min-width:901px){.photo-first-desktop .photo-frame{order:-1}}
