@@ -461,3 +461,8 @@ details.more[open] summary{margin-bottom:.8rem}
 .program-photo{margin-top:24px}
 .program-photo-portrait{max-width:320px}
 @media(max-width:900px){.program-photo{max-width:420px;margin-top:18px}.program-photo-portrait{max-width:260px}.coaching-intro{gap:12px}}
+
+/* Programs: Reset steps as a full-width row so the photo column stays balanced */
+.cards.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.cards.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.cards.four{grid-template-columns:minmax(0,1fr)}}
