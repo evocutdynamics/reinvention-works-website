@@ -473,3 +473,22 @@ details.more[open] summary{margin-bottom:.8rem}
 .program-body .program-photo{margin-top:0}
 .program-body{align-items:start}
 @media(max-width:900px){.program-head{margin-bottom:18px}}
+/* Programs: more room under each heading; on wider screens each photo matches the height of the text beside it */
+.program-head{margin-bottom:40px}
+@media(min-width:901px){
+  .program-body{align-items:stretch}
+  .program-body > div:first-child{display:flex}
+  #reset .program-body{align-items:start}
+  #reset .program-body > div:first-child{display:block}
+  #reset .program-photo{display:block;min-height:0}
+  #reset .program-photo img{height:auto}
+  .program-body .program-photo{flex:1;display:flex;min-height:240px;margin-bottom:16px}
+  .program-body .program-photo{position:relative}
+  .program-body .program-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  #reset .program-photo{position:static}
+  #reset .program-photo img{position:static}
+  #coaching .program-photo img{object-position:center 15%}
+}
+.reset-actions{margin-top:28px}
+@media(min-width:901px){#reset .program-body{grid-template-areas:"photo text" "actions text";grid-template-rows:auto 1fr;row-gap:0}#reset .program-body > div:first-child{grid-area:photo}#reset .program-body > div:nth-child(2){grid-area:text}#reset .reset-actions{grid-area:actions;align-self:start}}
+@media(max-width:900px){.reset-actions{margin-top:0}}
