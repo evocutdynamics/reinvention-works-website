@@ -496,3 +496,5 @@ details.more[open] summary{margin-bottom:.8rem}
 .reset-actions{margin-top:28px}
 @media(min-width:901px){#reset .program-body{grid-template-areas:"photo text" "actions text";grid-template-rows:auto 1fr;row-gap:0}#reset .program-body > div:first-child{grid-area:photo}#reset .program-body > div:nth-child(2){grid-area:text}#reset .reset-actions{grid-area:actions;align-self:start}}
 @media(max-width:900px){.reset-actions{margin-top:0}}
+#coaching .program-body + .cards{margin-top:64px}
+@media(max-width:900px){#coaching .program-body + .cards{margin-top:44px}}
