@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "python3 _migration/go_live.py --ci && python3 _migration/seo_guard.py"
+  command = "python3 _migration/go_live.py --ci && python3 _migration/cache_bust.py && python3 _migration/seo_guard.py"
 
 [[headers]]
   for = "/*"
@@ -25,7 +25,9 @@
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=300, must-revalidate"
+    # 30 days. Pages reference these files with a content fingerprint (?v=...) added at
+    # build time by _migration/cache_bust.py, so a changed file still shows up right away.
+    Cache-Control = "public, max-age=2592000"
 
 [[redirects]]
   from = "/blog"
