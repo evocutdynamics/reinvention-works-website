@@ -327,6 +327,7 @@
 # Deploy Previews and branch deploys stay in staging mode (noindex).
 [context.production.environment]
   GO_LIVE = "1"
-  # Google Tag Manager containers, comma-separated (both wait for cookie consent via the consent default on every page).
-  # GTM-MHQLTK6G holds GA4 G-R2H9HJ5858. GTM-K525Z26W added 2026-10-27 at Shay's request (no GA4 inside it yet).
-  GTM_ID = "GTM-MHQLTK6G,GTM-K525Z26W"
+  # Google Tag Manager container (waits for cookie consent via the consent default on every page).
+  # GTM-MHQLTK6G holds GA4 G-R2H9HJ5858. GTM-K525Z26W (added 2026-10-27) was removed 2026-12-02 with
+  # Shay's OK: its published version was empty and it added ~330 KB to every page.
+  GTM_ID = "GTM-MHQLTK6G"
