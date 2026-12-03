@@ -498,3 +498,14 @@ details.more[open] summary{margin-bottom:.8rem}
 @media(max-width:900px){.reset-actions{margin-top:0}}
 #coaching .program-body + .cards{margin-top:64px}
 @media(max-width:900px){#coaching .program-body + .cards{margin-top:44px}}
+
+/* 2026-12-03 Reset "How to join": explanation on the left, sign-up form on the right */
+.join-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;margin-top:1.5rem}
+.join-info h3{margin-top:1.6rem}
+.join-steps{margin:0 0 1em;padding-left:1.4rem}
+.join-steps li{margin-bottom:.6rem;padding-left:.2rem}
+.join-dates li{margin-bottom:.7rem}
+.join-form iframe{display:block;width:100%;height:2150px;border:1px solid var(--line);border-radius:var(--r);background:var(--cream)}
+.join-form-alt{font-size:1rem;margin-top:.75rem}
+@media (max-width:900px){.join-grid{grid-template-columns:1fr}.join-form iframe{height:2250px}}
+@media (max-width:480px){.join-form iframe{height:2700px}}
