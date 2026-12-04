@@ -1,3 +1,35 @@
+/* 2026-12-04 Sign-up source tracking. Ads and social posts link to pages like /programs/?utm_source=facebook...
+   The GoHighLevel forms sit in iframes and cannot see those tags, so sign-ups were recorded as "Direct traffic".
+   This remembers the utm_ tags for the visit (this tab only) and adds them to every GoHighLevel form address,
+   so GoHighLevel records where the sign-up came from. Only utm_ tags are passed, and only to our own forms;
+   nothing is sent to Google or any ad platform. */
+(function () {
+  var KEY = "rw_utm_v1", FORM_HOST = "api.reinventionworksonline.com/widget/form/";
+  var tags = {};
+  try { tags = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) {}
+  try {
+    var q = new URLSearchParams(location.search), fresh = {}, found = false;
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      var v = q.get(k); if (v) { fresh[k] = v.slice(0, 100); found = true; }
+    });
+    if (found) { tags = fresh; sessionStorage.setItem(KEY, JSON.stringify(tags)); }
+  } catch (e) {}
+  function withTags(url) {
+    if (!url || url.indexOf(FORM_HOST) === -1) return url;
+    try {
+      var u = new URL(url, location.href);
+      Object.keys(tags).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, tags[k]); });
+      return u.toString();
+    } catch (e) { return url; }
+  }
+  window.rwFormUrl = withTags;
+  if (!Object.keys(tags).length) return;
+  document.querySelectorAll('iframe[src*="' + FORM_HOST + '"]').forEach(function (f) {
+    var n = withTags(f.getAttribute("src")); if (n !== f.getAttribute("src")) f.setAttribute("src", n);
+  });
+  document.querySelectorAll('a[href*="' + FORM_HOST + '"]').forEach(function (a) { a.href = withTags(a.getAttribute("href")); });
+})();
+
 /* Reinvention Works — nav toggle + newsletter pop-up (First Move GHL form). Storage wrapped in try/catch. */
 (function () {
   var FORM = "https://api.reinventionworksonline.com/widget/form/5P9QEHNjigDUcJymygdV";
@@ -26,7 +58,7 @@
     if (!loaded) {
       var f = document.getElementById("nl-frame"), st = document.getElementById("nl-status");
       f.addEventListener("load", function () { st.textContent = ""; });
-      f.src = FORM; loaded = true;
+      f.src = window.rwFormUrl ? window.rwFormUrl(FORM) : FORM; loaded = true;
       setTimeout(function () { if (st.textContent) st.textContent = "The form is taking a moment. If it does not appear, use the link below to open it in a new tab."; }, 6000);
     }
     bd.classList.add("show"); document.body.style.overflow = "hidden";
