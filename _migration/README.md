@@ -7,3 +7,8 @@
 | `go_live.py` | Cutover switch, run automatically by Netlify on every build (`--ci`). It flips to production ONLY when the build is the production context AND the Netlify env var `GO_LIVE=1` (optional `GTM_ID` or `GA4_ID`). Switches canonicals/sitemap/JSON-LD to https://reinventionworksonline.com and removes noindex (meta, header, robots.txt); fails the build if anything is left. Previews stay noindex. Set GO_LIVE=1 and deploy BEFORE changing DNS. |
 
 Canonical host: **https://reinventionworksonline.com** (no www), matching the live WordPress site so existing rankings carry over.
+
+## Max, the AI help assistant
+- `build_max_knowledge.py` runs on every build and turns the main pages into Max's knowledge (`netlify/functions/max/knowledge.mjs`), so Max always matches the site.
+- `netlify/functions/max/max.mjs` answers at `/api/max`. It reads the Anthropic key from the Netlify variable `MAX_ANTHROPIC_KEY` (Functions scope; Production and Deploy Previews). Monthly spend is capped at $10 in the Anthropic console.
+- Changing a Netlify variable only takes effect after a new deploy.
