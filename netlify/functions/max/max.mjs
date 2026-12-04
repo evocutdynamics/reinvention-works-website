@@ -65,7 +65,7 @@ function cleanMessages(raw) {
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "method" });
   if (!sameSite(req)) return json(403, { error: "origin" });
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = (process.env.ANTHROPIC_API_KEY || "").trim();
   if (!key) return json(503, { error: "unavailable" });
 
   let body;
