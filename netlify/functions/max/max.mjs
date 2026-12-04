@@ -65,7 +65,14 @@ function cleanMessages(raw) {
 export default async (req) => {
   if (req.method !== "POST") return json(405, { error: "method" });
   if (!sameSite(req)) return json(403, { error: "origin" });
-  const key = (process.env.ANTHROPIC_API_KEY || "").trim();
+  // Which key to use:
+  // 1. MAX_ANTHROPIC_KEY - Shay's own Anthropic key, sent straight to Anthropic.
+  // 2. Otherwise ANTHROPIC_API_KEY. If Netlify's AI Gateway is on, Netlify fills this in itself
+  //    together with ANTHROPIC_BASE_URL, and the request must go through that address.
+  const own = (process.env.MAX_ANTHROPIC_KEY || "").trim();
+  const key = own || (process.env.ANTHROPIC_API_KEY || "").trim();
+  const base = own ? "https://api.anthropic.com" : (process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").trim().replace(/\/+$/, "");
+  const route = own ? "own-key" : (process.env.ANTHROPIC_BASE_URL ? "gateway" : "direct");
   if (!key) return json(503, { error: "unavailable" });
 
   let body;
@@ -78,7 +85,7 @@ export default async (req) => {
   });
 
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
+    const r = await fetch(base + "/v1/messages", {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
@@ -91,7 +98,11 @@ export default async (req) => {
         messages
       })
     });
-    if (!r.ok) return json(502, { error: "upstream", status: r.status });
+    if (!r.ok) {
+      let type = "";
+      try { type = ((await r.json()).error || {}).type || ""; } catch {}
+      return json(502, { error: "upstream", status: r.status, type, route });
+    }
     const data = await r.json();
     const reply = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
     if (!reply) return json(502, { error: "empty" });
