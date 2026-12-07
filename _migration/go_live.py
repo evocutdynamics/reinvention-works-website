@@ -31,6 +31,9 @@ import argparse, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STAGING = "https://reinvention-works-website.netlify.app"
 PROD = "https://reinventionworksonline.com"
+# Pages that must never load Google Tag Manager / GA4 (Shay's privacy rule, 2026-12-07):
+# the Reinvention Snapshot holds participants' self-check answers.
+NO_ANALYTICS = {"snapshot/index.html"}
 ROBOTS_META = re.compile(r'\s*<meta name="robots" content="noindex, nofollow">')
 XROBOTS = re.compile(r'\n\s*X-Robots-Tag = "noindex, nofollow"')
 
@@ -107,7 +110,10 @@ def main():
         s = s.replace(STAGING, PROD)
         if p.suffix == ".html":
             s, k = ROBOTS_META.subn("", s); stats["noindex_meta"] += k
-            if gtm_ids:
+            no_tags = p.relative_to(ROOT).as_posix() in NO_ANALYTICS
+            if no_tags:
+                pass
+            elif gtm_ids:
                 # One head snippet + one noscript per container, in the order given; skip any already present.
                 heads, bodies = [], []
                 for g in gtm_ids:
