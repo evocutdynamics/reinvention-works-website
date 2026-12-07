@@ -23,6 +23,14 @@
     Content-Disposition = "inline; filename=\"Your-First-Move-Reinvention-Works.pdf\""
 
 [[headers]]
+  # The Reinvention Snapshot stays out of search results (go_live.py removes page-level noindex
+  # tags in production, so this header is what keeps it hidden). Also: no caching of answers pages.
+  for = "/snapshot/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"
+
+[[headers]]
   for = "/site.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json"

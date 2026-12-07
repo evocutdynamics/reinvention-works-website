@@ -171,7 +171,7 @@
  },
  "/snapshot/": {
   "title": "Reinvention Snapshot: Private Self-Check | Reinvention Works",
-  "description": "The Reinvention Snapshot: a private 24-question self-check for the 3-Day Reinvention Reset. Your answers stay on your device and are never sent to us.",
+  "description": "The Reinvention Snapshot: a private 24-question self-check for the 3-Day Reinvention Reset. Answers stay on your device unless you choose to share them.",
   "h1": "Your Reinvention Snapshot"
  },
  "/speaking/": {
