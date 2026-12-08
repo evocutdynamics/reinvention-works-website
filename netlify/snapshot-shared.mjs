@@ -10,6 +10,8 @@ export const COHORTS = [
   { start: "2026-12-08", end: "2026-12-10", label: "December 8-10, 2026" },
   { start: "2026-12-15", end: "2026-12-17", label: "December 15-17, 2026" },
   { start: "2027-01-05", end: "2027-01-07", label: "January 5-7, 2027" },
+  { start: "2027-01-12", end: "2027-01-14", label: "January 12-14, 2027" },
+  { start: "2027-01-18", end: "2027-01-20", label: "January 18-20, 2027" },
 ];
 
 // q1-1 ... q4-6: 4 sections of 6 questions, matching the ids on /snapshot/.
