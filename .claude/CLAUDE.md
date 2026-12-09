@@ -28,3 +28,15 @@ in search setup as a bug, never as a side effect.
    Netlify runs it on every build, right after go_live.py. If it fails, the build stops and
    the live site stays as it was.
 7. **Check every change on the deploy preview,** and make it live only after Shay says yes.
+8. **Past-cohort sweep on every website update** (Shay, 2026-12-09). Before opening any pull
+   request, whatever it is about, run `python3 _migration/build_cohorts.py --report` and then
+   `python3 _migration/build_cohorts.py`. Commit any regenerated cohort text in the same pull
+   request. The report lists the cohorts that have started or finished; make sure none of them
+   is still offered anywhere:
+   - **Website:** fix every page the report names.
+   - **Sign-up form** (GoHighLevel field ctf776MQVevuQNw80BLu): its options must equal the
+     report's UPCOMING list, word for word. Remove started cohorts through the connector.
+   - **"Next cohort" custom values** in GoHighLevel: must describe the first UPCOMING cohort.
+   Never delete a cohort from `cohorts.json`: past entries keep the lookup, the Snapshot labels
+   and the attendance record working. Tell Shay in plain words what was removed. Record it in
+   that day's decisions doc and keep claude/RWS_Reset_Attendance_Log.md up to date.
