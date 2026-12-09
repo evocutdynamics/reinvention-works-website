@@ -12,3 +12,18 @@ Canonical host: **https://reinventionworksonline.com** (no www), matching the li
 - `build_max_knowledge.py` runs on every build and turns the main pages into Max's knowledge (`netlify/functions/max/knowledge.mjs`), so Max always matches the site.
 - `netlify/functions/max/max.mjs` answers at `/api/max`. It reads the Anthropic key from the Netlify variable `MAX_ANTHROPIC_KEY` (Functions scope; Production and Deploy Previews). Monthly spend is capped at $10 in the Anthropic console.
 - Changing a Netlify variable only takes effect after a new deploy.
+
+## Reset cohorts: one list (added 2026-12-08)
+
+`cohorts.json` in the repo root is the only place a cohort is typed. `build_cohorts.py` runs first
+on every build and, from that list:
+
+- rewrites the cohort text between `<!--cohorts:...-->` markers on Home, Programs, Reset and FAQ
+  (including the FAQ structured data) and in llms.txt, listing only cohorts whose Day 1 is today
+  or later (Central time);
+- writes `netlify/cohorts-data.mjs`, used by `/api/cohort-times` (GoHighLevel asks it for a
+  sign-up's session times) and by the Snapshot functions.
+
+To add a cohort: add one entry to `cohorts.json`, open a pull request, check the preview. The
+sign-up form option in GoHighLevel must use the exact `option` wording shown in
+`netlify/cohorts-data.mjs`. Never edit text between the markers by hand: the next build overwrites it.
