@@ -240,10 +240,62 @@ def data_module(cohorts):
             f"export const COHORTS = [\n{rows},\n];\n")
 
 
+def leftovers(past):
+    """Pages that still name a past cohort's dates (e.g. 'December 8-10', any dash style)."""
+    hits = []
+    pages = sorted(ROOT.rglob("*.html")) + [ROOT / "llms.txt"]
+    for c in past:
+        short = c.data()["dates"].rsplit(",", 1)[0]                     # "December 8–10"
+        month, span = short.split(" ", 1)
+        a, b = re.split(r"[\u2013-]", span)
+        rx = re.compile(rf"{month}\s+{a}\s*(?:\u2013|-|&ndash;|&#8211;)\s*{b}\b")
+        for f in pages:
+            rel = f.relative_to(ROOT)
+            if rel.parts[0] in ("_migration", "node_modules", ".netlify") or not f.is_file(): continue
+            if rx.search(f.read_text(encoding="utf-8", errors="ignore")): hits.append(f"{short}: {rel}")
+    # hand-typed cohort lines outside the generated markers, e.g. "Next cohorts start December 1, 8 and 15"
+    typed = re.compile(r"cohorts?\s+(?:start|begin|open)s?\b[^<.]{0,80}", re.I)
+    for f in pages:
+        rel = f.relative_to(ROOT)
+        if rel.parts[0] in ("_migration", "node_modules", ".netlify") or not f.is_file(): continue
+        text = re.sub(r"<!--cohorts:([a-z-]+)-->.*?<!--/cohorts:\1-->", "", f.read_text(encoding="utf-8", errors="ignore"), flags=re.S)
+        for m in typed.finditer(text):
+            if re.search(r"\d", m.group(0)): hits.append(f"hand-typed cohort dates: {rel}: \"{m.group(0).strip()}\"")
+    return hits
+
+
+def report(cohorts, up, today, stale):
+    past = [c for c in cohorts if c.start < today]
+    running = [c for c in past if dt.date.fromisoformat(c.data()["end"]) >= today]
+    print(f"Reset cohort report (today {today}, Central)")
+    print("\nUPCOMING (should be on the site and the sign-up form):")
+    for c in up: print("  -", c.option)
+    print("\nSTARTED OR FINISHED (must NOT be on the site or the sign-up form):")
+    for c in past:
+        print("  -", c.option, "(still running)" if c in running else "")
+    print("\nWEBSITE:")
+    print("  Cohort text is out of date in: " + ", ".join(stale) if stale else "  Cohort text matches cohorts.json.")
+    left = leftovers(past)
+    if left:
+        print("  Past dates still named on these pages (check each; remove unless it is history on purpose):")
+        for h in left: print("    -", h)
+    else:
+        print("  No page names a started or finished cohort.")
+    print("\nGOHIGHLEVEL (check through the connector, every time):")
+    print("  1. Sign-up field ctf776MQVevuQNw80BLu: options must equal the UPCOMING list above, word for word.")
+    if up:
+        n = up[0].data()
+        print("  2. 'Next cohort' custom values must describe:", n["dates"], "/", n["session_time"])
+        print("     (reset_session_1/2/3_date, cohort_start_date, cohort_session_time)")
+    else:
+        print("  2. No upcoming cohort: tell Shay; the site and form have nothing to offer.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--today", help="YYYY-MM-DD (default: today, Central time)")
     ap.add_argument("--check", action="store_true", help="change nothing; exit 1 if any file is out of date")
+    ap.add_argument("--report", action="store_true", help="change nothing; list past and upcoming cohorts and what to remove")
     a = ap.parse_args()
     today = dt.date.fromisoformat(a.today) if a.today else central_today()
     raw = json.loads((ROOT / "cohorts.json").read_text(encoding="utf-8"))["cohorts"]
@@ -257,6 +309,8 @@ def main():
     files[str(DATA_OUT.relative_to(ROOT))] = data_module(cohorts)
     if problems: sys.exit("build_cohorts.py FAILED:\n  " + "\n  ".join(problems))
     stale = [rel for rel, s in files.items() if not (ROOT / rel).is_file() or (ROOT / rel).read_text(encoding="utf-8") != s]
+    if a.report:
+        report(cohorts, up, today, stale); return
     if a.check:
         if stale: sys.exit("build_cohorts.py --check: out of date: " + ", ".join(stale))
         print("build_cohorts.py --check: all cohort text matches cohorts.json"); return

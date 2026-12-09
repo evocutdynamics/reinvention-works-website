@@ -27,3 +27,9 @@ on every build and, from that list:
 To add a cohort: add one entry to `cohorts.json`, open a pull request, check the preview. The
 sign-up form option in GoHighLevel must use the exact `option` wording shown in
 `netlify/cohorts-data.mjs`. Never edit text between the markers by hand: the next build overwrites it.
+
+### Past-cohort sweep (every website update)
+`python3 _migration/build_cohorts.py --report` changes nothing. It lists upcoming cohorts,
+cohorts that have started or finished, any page that still names a past cohort, and the two
+GoHighLevel places to check (sign-up field options and the "next cohort" custom values).
+Run it before every pull request; see rule 8 in `.claude/CLAUDE.md`.
