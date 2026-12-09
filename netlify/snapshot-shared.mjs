@@ -3,16 +3,10 @@
 
 export const STORE_NAME = "snapshot-responses";
 
-// Keep in step with the cohorts listed on /reset/. Used only to label shared Snapshots.
-// start/end are the Reset's Day 1 and Day 3 (YYYY-MM-DD).
-export const COHORTS = [
-  { start: "2026-12-01", end: "2026-12-03", label: "December 1-3, 2026" },
-  { start: "2026-12-08", end: "2026-12-10", label: "December 8-10, 2026" },
-  { start: "2026-12-15", end: "2026-12-17", label: "December 15-17, 2026" },
-  { start: "2027-01-05", end: "2027-01-07", label: "January 5-7, 2027" },
-  { start: "2027-01-12", end: "2027-01-14", label: "January 12-14, 2027" },
-  { start: "2027-01-18", end: "2027-01-20", label: "January 18-20, 2027" },
-];
+// The cohort list comes from cohorts.json (rebuilt into cohorts-data.mjs on every deploy).
+// Used here only to label shared Snapshots: start/end are the Reset's Day 1 and last day.
+import { COHORTS as ALL_COHORTS } from "./cohorts-data.mjs";
+export const COHORTS = ALL_COHORTS.map(({ start, end, label }) => ({ start, end, label }));
 
 // q1-1 ... q4-6: 4 sections of 6 questions, matching the ids on /snapshot/.
 export const QUESTION_IDS = [1, 2, 3, 4].flatMap((s) => [1, 2, 3, 4, 5, 6].map((q) => `q${s}-${q}`));

@@ -1,0 +1,11 @@
+{
+  "_readme": "THE one list of 3-Day Reinvention Reset cohorts. To add a cohort, add one entry here and open a pull request. `start` is Day 1 (YYYY-MM-DD), `start_time` is the Central start time (24-hour clock). Sessions run `days` days in a row, `hours` hours each. Everything else (website text, Snapshot labels, the sign-up option wording, and the session times GoHighLevel uses) is worked out from this file by _migration/build_cohorts.py on every build.",
+  "cohorts": [
+    { "start": "2026-12-01", "start_time": "13:00", "days": 3, "hours": 2 },
+    { "start": "2026-12-08", "start_time": "18:00", "days": 3, "hours": 2 },
+    { "start": "2026-12-15", "start_time": "11:00", "days": 3, "hours": 2 },
+    { "start": "2027-01-05", "start_time": "11:00", "days": 3, "hours": 2 },
+    { "start": "2027-01-12", "start_time": "18:00", "days": 3, "hours": 2 },
+    { "start": "2027-01-18", "start_time": "18:00", "days": 3, "hours": 2 }
+  ]
+}
