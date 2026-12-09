@@ -150,8 +150,12 @@ def blocks(up):
             "sentence": html_text(NONE_HTML), "short": "new dates are being scheduled", "times": "Times are listed with each cohort.",
             "reset-list": f"          <li>{NONE_HTML}</li>", "reset-days": "Each cohort meets on three days in a row, two hours a day.",
             "faq-list": f"<li>{NONE_HTML}</li>", "faq-ld": NONE_HTML, "llms": "new cohort dates are being scheduled",
+            "hero": "New cohort dates are being scheduled.",
         }
     b = {}
+    # Home hero: "Next cohorts start December 15, January 5 and January 12." (the next three start dates)
+    starts = [c.md(c.start).replace(" ", "&nbsp;") for c in up[:3]]
+    b["hero"] = f"Next cohort{'s' if len(starts) > 1 else ''} start{'' if len(starts) > 1 else 's'} {join_and(starts)}."
     # Home and Programs: "December 8–10, 2026, 6:00–8:00 p.m. Central / 7:00–9:00 p.m. Eastern. ..."
     b["sentence"] = html_text(" ".join(f"{c.span_year}{c.note}, {c.long_time}." for c in up))
     # llms.txt: the same items, separated by semicolons
@@ -197,7 +201,7 @@ def blocks(up):
 
 # page -> marker names it must contain
 PAGES = {
-    "index.html": ["sentence"],
+    "index.html": ["hero", "sentence"],
     "programs/index.html": ["sentence", "short", "times"],
     "reset/index.html": ["reset-list", "reset-days"],
     "faq/index.html": ["faq-list"],
