@@ -253,6 +253,14 @@ def leftovers(past):
             rel = f.relative_to(ROOT)
             if rel.parts[0] in ("_migration", "node_modules", ".netlify") or not f.is_file(): continue
             if rx.search(f.read_text(encoding="utf-8", errors="ignore")): hits.append(f"{short}: {rel}")
+    # hand-typed cohort lines outside the generated markers, e.g. "Next cohorts start December 1, 8 and 15"
+    typed = re.compile(r"cohorts?\s+(?:start|begin|open)s?\b[^<.]{0,80}", re.I)
+    for f in pages:
+        rel = f.relative_to(ROOT)
+        if rel.parts[0] in ("_migration", "node_modules", ".netlify") or not f.is_file(): continue
+        text = re.sub(r"<!--cohorts:([a-z-]+)-->.*?<!--/cohorts:\1-->", "", f.read_text(encoding="utf-8", errors="ignore"), flags=re.S)
+        for m in typed.finditer(text):
+            if re.search(r"\d", m.group(0)): hits.append(f"hand-typed cohort dates: {rel}: \"{m.group(0).strip()}\"")
     return hits
 
 
