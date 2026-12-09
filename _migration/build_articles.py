@@ -52,6 +52,46 @@ RELATED = [
 ]
 
 
+# Three-part series (Shay, Dec 9 2026). The boxes sit outside the approved article text.
+SERIES_TITLE = "Adjusting to Disability: A Three-Part Series"
+SERIES = [
+    ("adjusting-to-a-new-disability", "Somebody Moved the Kitchen: Adjusting to a New Disability"),
+    ("disability-grief-grieving-a-life-youre-still-living", "Disability Grief: Why You Grieve a Life You're Still Living"),
+    ("how-to-accept-a-disability-without-pretending-youre-fine", "How to Accept a Disability Without Pretending You're Fine"),
+]
+
+
+def series_pos(slug):
+    return next((i for i, (s, _) in enumerate(SERIES) if s == slug), None)
+
+
+def series_box(slug):
+    """'Part N of 3' box under the date line. The current part is not linked to itself."""
+    pos = series_pos(slug)
+    if pos is None:
+        return ""
+    items = []
+    for i, (s, t) in enumerate(SERIES):
+        if i == pos:
+            items.append(f'<li aria-current="page"><strong>Part {i + 1}: {e(t)}</strong> (You&rsquo;re reading this one)</li>')
+        else:
+            items.append(f'<li><a class="text-link" href="/{s}/">Part {i + 1}: {e(t)}</a></li>')
+    return (f'<aside class="callout series-box" aria-labelledby="series-title" style="margin:0 0 1.5rem">'
+            f'<h2 id="series-title" style="font-size:1.15rem;margin:0 0 .35rem">{e(SERIES_TITLE)}</h2>'
+            f'<p style="margin:0 0 .5rem"><strong>Part {pos + 1} of {len(SERIES)}</strong></p>'
+            f'<ol role="list" style="margin:0;padding-left:0;list-style:none">{"".join(items)}</ol></aside>\n    ')
+
+
+def series_next(slug):
+    """'Next in the series' link at the end of every part except the last."""
+    pos = series_pos(slug)
+    if pos is None or pos + 1 >= len(SERIES):
+        return ""
+    s, t = SERIES[pos + 1]
+    return (f'<p class="series-next" style="margin:2rem 0 0;font-size:1.1rem"><strong>Next in the series:</strong> '
+            f'<a class="text-link" href="/{s}/">Part {pos + 2}: {e(t)}</a></p>\n    ')
+
+
 def related_box(slug):
     items = "".join(f'<li><a class="text-link" href="{u}">{e(t)}</a></li>' for u, t in RELATED if u != f"/{slug}/")
     return (f'<aside class="callout related-box" aria-labelledby="related-title" style="margin:2rem 0">'
@@ -169,11 +209,11 @@ for a in ARTICLES:
 <section class="block" style="padding-top:24px">
   <div class="wrap">
     <div class="article-hero-img"><picture><source type="image/webp" srcset="/assets/resources/{a["image"]}-600.webp 600w, /assets/resources/{a["image"]}.webp 1200w" sizes="(max-width: 760px) 100vw, 760px"><img fetchpriority="high" width="1200" height="630" src="/assets/resources/{a["image"]}.jpg" alt="{e(a["alt"])}" loading="eager" decoding="async"></picture></div>
-    <p class="callout next-step" style="margin:0 0 2rem">{NEXT_STEPS[a["next_step"]]}</p>
+    {series_box(a["slug"])}<p class="callout next-step" style="margin:0 0 2rem">{NEXT_STEPS[a["next_step"]]}</p>
     <div class="article-body">
 {body}
     </div>
-    {related_box(a["slug"])}
+    {series_next(a["slug"])}{related_box(a["slug"])}
     <p class="article-disclaimer">Peer-led education written by Shay Edmonds. It is not therapy, medical care, or crisis support. If you are in crisis, call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>. <a href="/resources/">See more resources</a> or <a href="/first-move/">start with Your First Move</a>.</p>
   </div>
 </section>
