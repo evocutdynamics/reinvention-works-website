@@ -572,19 +572,5 @@ details.more[open] summary{margin-bottom:.8rem}
 @media (forced-colors:active){.max-launch,.max-panel,.max-msg,.max-size-btn,.max-btn-quiet,.max-starter,.max-send{border:2px solid CanvasText}.max-size-btn[aria-pressed="true"]{outline:3px solid Highlight}}
 @media print{.max-launch,.max-panel{display:none!important}}
 
-/* ===== What do you want? (home section + /what-do-you-want/ reflection) ===== */
-.want-pair{margin-top:28px;margin-bottom:24px}
-.want-q{font:700 1.3rem/1.35 var(--display);color:var(--sapphire);margin:0}
-.want-qs{margin:0 0 1rem;padding-left:1.3em}
-.want-qs li{margin:.45em 0;font-size:1.15rem}
-.reflect-list{padding-left:1.4em}
-.reflect-q{margin:0 0 1.4rem}
-.reflect-q label{display:block;font-weight:700;color:var(--sapphire);margin-bottom:.4rem;font-size:1.15rem}
-.reflect-q textarea{width:100%;font:inherit;padding:.6rem .7rem;border:2px solid var(--muted);border-radius:6px;background:#fff;color:var(--ink);resize:vertical}
-.reflect-q textarea:focus-visible{outline:3px solid var(--teal);outline-offset:1px;border-color:var(--sapphire)}
-.reflect-result{margin-top:2.5rem;padding:1.6rem;border:2px solid var(--sapphire);border-radius:8px;background:#fff}
-.reflect-result dt{font-weight:700;color:var(--sapphire);margin-top:1rem}
-.reflect-result dd{margin:.25rem 0 0;white-space:pre-wrap}
-.small-note{margin-top:2rem;font-size:.95rem;color:var(--muted)}
-@media print{.site-header,.site-footer,.crisis-banner,#reflect-form,.callout,.reflect-result .btn-row,.max-launch,.max-panel{display:none!important}.reflect-result{border:0;padding:0}}
-.reflect-result h3{margin-top:1.8rem}
+/* ===== "When did someone last ask what you want?" home teaser ===== */
+.want-teaser .lede{max-width:none}

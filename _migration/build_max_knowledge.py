@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "netlify" / "functions" / "max" / "knowledge.mjs"
-PAGES = ["faq", "reset", "programs", "what-do-you-want", "first-move", "snapshot", "discovery-call", "organizations",
+PAGES = ["faq", "reset", "programs", "first-move", "snapshot", "discovery-call", "organizations",
          "referral-partnership", "about", "contact", "speaking", "book",
          "refund-cancellation-policy", "accessibility-statement"]
 SKIP = {"script", "style", "noscript", "svg", "iframe", "nav", "form", "button"}
