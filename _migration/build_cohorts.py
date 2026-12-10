@@ -204,6 +204,7 @@ PAGES = {
     "index.html": ["hero", "sentence"],
     "programs/index.html": ["sentence", "short", "times"],
     "reset/index.html": ["reset-list", "reset-days"],
+    "free-reset/index.html": ["reset-list"],
     "faq/index.html": ["faq-list"],
 }
 LD_RE = re.compile(r'("name": "When are the next groups\?", "acceptedAnswer": \{"@type": "Answer", "text": ")(.*?)( Claim your seat \.")')
