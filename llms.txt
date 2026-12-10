@@ -16,6 +16,7 @@ Key facts:
 - [FAQ](https://reinvention-works-website.netlify.app/faq/): Answers about the 3-Day Reinvention Reset™: who it is for, times, missed sessions, accessibility, pricing, sponsorship, privacy and options for organizations.
 - [Your First Move](https://reinvention-works-website.netlify.app/first-move/): The free guide and what's inside it.
 - [3-Day Reinvention Reset™](https://reinvention-works-website.netlify.app/reset/): What the Reset is, the three sessions (what's true now, the energy you actually have, a next step that fits), and how to claim a free founding seat.
+- [Free 3-Day Reset for Life After Disability](https://reinvention-works-website.netlify.app/free-reset/): A short one-page overview of the 3-Day Reinvention Reset™ with upcoming groups and the free founding-seat form.
 - [Programs](https://reinvention-works-website.netlify.app/programs/): The Reinvention Reset™ System: Your First Move, the 3-Day Reinvention Reset™, Graduate Community, and Reinvention Coaching for individuals, groups and families.
 - [Discovery call](https://reinvention-works-website.netlify.app/discovery-call/): A free call with Shay for individuals, or a partner call for organizations.
 
