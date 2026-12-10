@@ -571,3 +571,6 @@ details.more[open] summary{margin-bottom:.8rem}
 }
 @media (forced-colors:active){.max-launch,.max-panel,.max-msg,.max-size-btn,.max-btn-quiet,.max-starter,.max-send{border:2px solid CanvasText}.max-size-btn[aria-pressed="true"]{outline:3px solid Highlight}}
 @media print{.max-launch,.max-panel{display:none!important}}
+
+/* ===== "When did someone last ask what you want?" home teaser ===== */
+.want-teaser .lede{max-width:none}
