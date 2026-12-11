@@ -21,6 +21,20 @@ CTA_URL = "/reset/#join"
 # Newest first (date each host posted the episode on YouTube).
 EPISODES = [
     dict(
+        id="akD2b3xd-qo", show="Positive Talk Radio", hosts="Kevin McDonald",
+        title="Rebuilding Your Life and Finding Purpose After Vision Loss",
+        date_label="December 10, 2026", upload="2026-12-10T02:34:31-08:00", seconds=3555,
+        summary="Rebuilding career, independence, relationships and identity after losing most of his sight as an adult, the gap between medical treatment and everyday life, and why a changed life does not have to become a smaller life.",
+        clips_ok=False, clips=[]),
+    dict(
+        id=None, show="The MISOGI Method", hosts="Jody B. Miller",
+        title="When Life Forces You to Say \u201cI\u2019m Out\u201d (Part 3)",
+        date_label="November 29, 2026", upload="2026-11-29", seconds=3016,
+        apple="https://podcasts.apple.com/us/podcast/ep-69-shay-edwards-part-3-when-live-forces-you-to-say-im-out/id1379785576?i=1000804745867",
+        spreaker="https://www.spreaker.com/episode/ep-69-shay-edmonds-part-3-when-live-forces-you-to-say-i-m-out--76686602",
+        summary="Part 3 of Shay\u2019s conversation with Jody B. Miller: the moment life forces you to say \u201cI\u2019m out,\u201d and what comes after it.",
+        clips_ok=False, clips=[]),
+    dict(
         id="UMPWnsymiGY", show="Together We Rise", hosts="Rochelle and Alisha Schwartz",
         title="If Your Life Were a Movie, What Would This Chapter Be Called?",
         date_label="November 2026", upload="2026-11-22T20:32:31-08:00", seconds=2061,
@@ -96,7 +110,9 @@ EPISODES = [
 # Recorded but not yet published. No links until the host posts the episode;
 # when one goes live, move it into EPISODES above (with its YouTube id) and delete it here.
 RECORDED = [
-    dict(show="The MISOGI Method", hosts="Jody B. Miller", date_label="November 19, 2026"),
+    dict(show="Sunday Edition", hosts="ACB Media Network", date_label="December 7, 2026", by=True),
+    dict(show="The Blind Spot", hosts="Sarah Larose and Keila Alequin", date_label="December 5, 2026"),
+    dict(show="That's Just Human", hosts="Elisha Martin", date_label="December 5, 2026"),
     dict(show="Lethal Venom", hosts="Noah May", date_label="November 18, 2026"),
     dict(show="Eyes and Lows", hosts="Vocal Point", date_label="November 11, 2026", by=True),
     dict(show="Get Savvy: Demystifying Healthcare", hosts="Sandy Kibling", date_label="October 27, 2026"),
@@ -105,9 +121,6 @@ RECORDED = [
 ]
 # Booked recordings. When recorded, move to RECORDED.
 UPCOMING = [
-    dict(show="The Blind Spot", hosts="Sarah Larose and Keila Alequin", date_label="December 2026"),
-    dict(show="Sunday Edition", hosts="ACB Media Network", date_label="December 2026", by=True),
-    dict(show="Positive Talk Radio", hosts="Bleav Network", date_label="December 2026", by=True),
     dict(show="The Blind Chick", hosts="Aftersight", date_label="January 2027", by=True),
     dict(show="It Happened To Me", hosts=None, date_label="January 2027"),
 ]
@@ -149,7 +162,7 @@ def credit(ep, link_text):
 
 def listen_links(ep):
     items = []
-    for key, name in (("apple", "Apple Podcasts"), ("spotify", "Spotify")):
+    for key, name in (("apple", "Apple Podcasts"), ("spotify", "Spotify"), ("spreaker", "Spreaker")):
         if ep.get(key):
             items.append(f'<li><a href="{e(ep[key])}" target="_blank" rel="noopener noreferrer"><span class="sr-only">Listen to {e(ep["show"])} on </span>{name}<span class="sr-only"> (opens in new tab)</span><span aria-hidden="true"> &#8599;</span></a></li>')
     if ep.get("id"):
@@ -232,7 +245,7 @@ main = f'''<main id="main">
 </section>
 <section class="block">
   <div class="wrap episodes">
-    <p class="note">Newest first. Each video plays only when you press its Play button, and nothing plays on its own. Listen links open Apple Podcasts or Spotify in a new tab.</p>
+    <p class="note">Newest first. Each video plays only when you press its Play button, and nothing plays on its own. Listen links open Apple Podcasts, Spotify or Spreaker in a new tab.</p>
 {chr(10).join(sections)}
   </div>
 </section>
