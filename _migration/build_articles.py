@@ -33,6 +33,12 @@ ARTICLES = [
          section="Adjusting to Disability", image="accept-a-disability", next_step="reset",
          alt="Illustration of a camera on a tripod, with a dashed arrow showing it turning toward "
              "a sunrise over green hills and a winding path."),
+    # h1: optional page heading that adds the main search phrase after the approved title
+    # (same pattern as "Somebody Moved the Kitchen: Adjusting to a New Disability"). The article text is untouched.
+    dict(slug="assistive-devices-after-disability", date="2026-12-09", date_label="December 9, 2026",
+         section="Adjusting to Disability", image="assistive-devices-after-disability", next_step="first-move",
+         h1="The Tool That Helps You Also Tells Everyone: Using Assistive Devices After Disability",
+         alt="Illustration of a blank HELLO, MY NAME IS name badge resting beside a folded white cane."),
 ]
 
 e = lambda s: html.escape(s, quote=True)
@@ -47,6 +53,7 @@ RELATED = [
     ("/adjusting-to-a-new-disability/", "Somebody Moved the Kitchen: Adjusting to a New Disability"),
     ("/disability-grief-grieving-a-life-youre-still-living/", "Disability Grief: Why You Grieve a Life You're Still Living"),
     ("/how-to-accept-a-disability-without-pretending-youre-fine/", "How to Accept a Disability Without Pretending You're Fine"),
+    ("/assistive-devices-after-disability/", "The Tool That Helps You Also Tells Everyone: Using Assistive Devices After Disability"),
     ("/who-am-i-now-identity-after-disability/", "Who Am I Now? Rebuilding Your Identity After Vision Loss or Disability"),
     ("/disability-mindset-redefining-success-beyond-limitations/", "Beyond Limitations: Redefining Success After Disability Changes Everything"),
 ]
@@ -157,6 +164,7 @@ for a in ARTICLES:
     seo = seo_fields((SRC / f"{a['slug']}.seo.md").read_text())
     assert seo["slug"] == a["slug"], (seo["slug"], a["slug"])
     title, dek, body = md_to_html(md)
+    title = a.get("h1", title)
     url = f"{PROD}/{a['slug']}/"
     img = f"{PROD}/assets/resources/{a['image']}.jpg"
 
