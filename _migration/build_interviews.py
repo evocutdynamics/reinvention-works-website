@@ -21,6 +21,20 @@ CTA_URL = "/reset/#join"
 # Newest first (date each host posted the episode on YouTube).
 EPISODES = [
     dict(
+        id=None, show="Sunday Edition", hosts="Anthony Corona",
+        title="Two Journeys, From Tragedy to Triumph, Part 2: Why Acceptance Isn\u2019t Happiness",
+        date_label="December 13, 2026", upload="2026-12-13", seconds=None,
+        pinecast="https://acb-sunday-edition.pinecast.co/",
+        summary="Can you accept a disability and still be unhappy about it? Denial, the exhausting work of overcompensating, losing a marriage and friendships after losing most of his sight, and how those years shaped Reinvention Works.",
+        clips_ok=False, clips=[]),
+    dict(
+        id=None, show="Get Savvy: Demystifying Healthcare", hosts="Sandy Kibling",
+        title="A New Blueprint for Life After Vision Loss",
+        date_label="December 11, 2026", upload="2026-12-11", seconds=None,
+        apple="https://podcasts.apple.com/us/podcast/get-savvy-demystifying-healthcare/id1649780861?i=1000807005979",
+        summary="Episode 154. Life after the medical care ends: building a new blueprint for work, independence and identity after losing most of his sight as an adult.",
+        clips_ok=False, clips=[]),
+    dict(
         id="akD2b3xd-qo", show="Positive Talk Radio", hosts="Kevin McDonald",
         title="Rebuilding Your Life and Finding Purpose After Vision Loss",
         date_label="December 10, 2026", upload="2026-12-10T02:34:31-08:00", seconds=3555,
@@ -110,12 +124,11 @@ EPISODES = [
 # Recorded but not yet published. No links until the host posts the episode;
 # when one goes live, move it into EPISODES above (with its YouTube id) and delete it here.
 RECORDED = [
-    dict(show="Sunday Edition", hosts="ACB Media Network", date_label="December 7, 2026", by=True),
+    dict(show="HUMAN ENOUGH", hosts="Emmanuel Ifeanyi", date_label="December 10, 2026"),
     dict(show="The Blind Spot", hosts="Sarah Larose and Keila Alequin", date_label="December 5, 2026"),
     dict(show="That's Just Human", hosts="Elisha Martin", date_label="December 5, 2026"),
     dict(show="Lethal Venom", hosts="Noah May", date_label="November 18, 2026"),
     dict(show="Eyes and Lows", hosts="Vocal Point", date_label="November 11, 2026", by=True),
-    dict(show="Get Savvy: Demystifying Healthcare", hosts="Sandy Kibling", date_label="October 27, 2026"),
     dict(show="Life Notes Uncovered", hosts="Ava Laurice", date_label="October 20, 2026"),
     dict(show="The Person Behind the Position", hosts="Michael Chism", date_label="October 12, 2026"),
 ]
@@ -162,7 +175,7 @@ def credit(ep, link_text):
 
 def listen_links(ep):
     items = []
-    for key, name in (("apple", "Apple Podcasts"), ("spotify", "Spotify"), ("spreaker", "Spreaker")):
+    for key, name in (("apple", "Apple Podcasts"), ("spotify", "Spotify"), ("spreaker", "Spreaker"), ("pinecast", "Pinecast")):
         if ep.get(key):
             items.append(f'<li><a href="{e(ep[key])}" target="_blank" rel="noopener noreferrer"><span class="sr-only">Listen to {e(ep["show"])} on </span>{name}<span class="sr-only"> (opens in new tab)</span><span aria-hidden="true"> &#8599;</span></a></li>')
     if ep.get("id"):
@@ -186,7 +199,7 @@ for i, ep in enumerate(EPISODES, 1):
     if ep.get("id"):
         out.append(player(ep["id"], label, ep["seconds"]))
     out.append(listen_links(ep))
-    out.append(f'<p class="credit">Originally recorded for {e(ep["show"])}{with_hosts(ep)}. Length about {mins(ep["seconds"])}.</p>')
+    out.append(f'<p class="credit">Originally recorded for {e(ep["show"])}{with_hosts(ep)}.' + (f' Length about {mins(ep["seconds"])}.' if ep.get("seconds") else '') + '</p>')
     clips = ep["clips"] if ep["clips_ok"] else []
     if clips:
         out.append(f'<h3 id="{hid}-clips">Clips from this episode</h3><ul class="clip-list" aria-labelledby="{hid}-clips">')
@@ -245,7 +258,7 @@ main = f'''<main id="main">
 </section>
 <section class="block">
   <div class="wrap episodes">
-    <p class="note">Newest first. Each video plays only when you press its Play button, and nothing plays on its own. Listen links open Apple Podcasts, Spotify or Spreaker in a new tab.</p>
+    <p class="note">Newest first. Each video plays only when you press its Play button, and nothing plays on its own. Listen links open Apple Podcasts, Spotify, Spreaker or Pinecast in a new tab.</p>
 {chr(10).join(sections)}
   </div>
 </section>
@@ -261,6 +274,18 @@ main = f'''<main id="main">
 {chr(10).join(show_line(x) for x in UPCOMING)}
     </ul>
     <p class="note">Producers and hosts: <a href="/speaking/">see topics and booking details</a>.</p>
+  </div>
+</section>
+<section class="block" aria-labelledby="guides-title">
+  <div class="wrap episodes">
+    <h2 id="guides-title">Free guides from these conversations</h2>
+    <p>Hosts and listeners often ask where to start. These free guides go deeper on what Shay talks about on the shows.</p>
+    <ul class="list-plain">
+      <li><a class="text-link" href="/adjusting-to-a-new-disability/">Somebody Moved the Kitchen: Adjusting to a New Disability</a></li>
+      <li><a class="text-link" href="/disability-grief-grieving-a-life-youre-still-living/">Disability Grief: Why You Grieve a Life You&rsquo;re Still Living</a></li>
+      <li><a class="text-link" href="/how-to-accept-a-disability-without-pretending-youre-fine/">How to Accept a Disability Without Pretending You&rsquo;re Fine</a></li>
+      <li><a class="text-link" href="/who-am-i-now-identity-after-disability/">Who Am I Now? Rebuilding Your Identity After Vision Loss or Disability</a></li>
+    </ul>
   </div>
 </section>
 <section class="block alt" aria-labelledby="cta-title">
