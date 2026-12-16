@@ -1,0 +1,22 @@
+# After each merge to main, wait for Netlify to publish, then tell Bing which pages changed (IndexNow).
+name: IndexNow ping
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Send every page in sitemap.xml"
+        type: boolean
+        default: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for Netlify to publish
+        run: sleep 240
+      - name: Ping IndexNow
+        run: python3 _migration/indexnow.py ${{ (github.event_name == 'workflow_dispatch' && inputs.all) && '--all' || '--changed' }}
