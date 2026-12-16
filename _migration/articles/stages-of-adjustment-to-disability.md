@@ -8,7 +8,9 @@ The stages of adjustment to disability are easy to draw as a straight line. Shoc
 
 My own adjustment looked nothing like that.
 
-My vision has gone completely dark a few times and then come back. Each time, I was back at the start, in shock all over again, even though I'd already lived through it before. And for somewhere around 14 to 16 years, I sat in a stage I didn't even recognize. I thought I was just a frustrated person now. It was grief.
+My vision has gone completely dark a few times and then come back. Each time, I was back at the start, in shock all over again.
+
+And for somewhere around 14 to 16 years, I sat in a stage I didn't even recognize. I thought I was just a frustrated person now. It was grief.
 
 So if you've been told there are stages, and you feel like you're doing them wrong, you're probably not. The stages just don't go in order.
 
@@ -16,19 +18,21 @@ So if you've been told there are stages, and you feel like you're doing them wro
 
 Most people know one stage model: denial, anger, bargaining, depression and acceptance. Those five stages came from Elisabeth Kübler-Ross's 1969 book *On Death and Dying*, which was about people facing their own deaths, not about living with a disability.
 
-Kübler-Ross herself later wrote that the stages were never meant to tuck messy emotions into neat packages. People don't move through them one at a time, and they don't move through them only once.
+In a later book written with David Kessler, Kübler-Ross said the stages were never meant to tuck messy emotions into neat packages. Not everyone goes through all of them, or in order. And many people go through them more than once.
 
-Adjusting to a disability is different again. Nobody died. You're still here, still the same person in a lot of ways, and you still have to get up on Monday and figure out what work, family and the rest of your life look like now. That's why a map helps more than a staircase.
+Adjusting to a disability is different again. You're still here. You're still the same person in a lot of ways. And you still have to work out what work, family and the rest of your life look like now. That's why a map helps more than a staircase.
 
 ## The seven stages of The Rebuild Map
 
-At Reinvention Works, we use a framework called The Rebuild Map™. It describes seven stages people move through after a disability or a major health change. Here they are, with what each one can feel like from the inside.
+The Rebuild Map™ is the framework Reinvention Works uses. It follows people through a disability or a major health change, whether others can see it or not. Here is what each stage can feel like from the inside.
 
 **1. The Whiteout.** The first shock, when it's hard to take in what has happened. Everything goes quiet or goes too loud. You may not remember much of what doctors said.
 
 **2. Bare Minimum Mode.** Getting through each day, with room only for the essentials. Appointments, meals, sleep. If anyone asks about the future, you don't have an answer, and you don't have the energy to look for one.
 
-**3. The Reckoning.** Grief and anger at what has been lost. This is where I lived for years without knowing it. Mine looked like frustration and cynicism, not tears. Before my vision went, I rode dirt bikes. It was my identity, and it ended along with my sight. Every time I heard about my friends' weekend rides, something in me tightened. That was grief. (I wrote about this stage in [Disability Grief: Why You Grieve a Life You're Still Living](/disability-grief-grieving-a-life-youre-still-living/).)
+**3. The Reckoning.** Grief and anger at what has been lost. This is where I lived for years without knowing it. Mine looked like frustration and cynicism, not tears.
+
+Before my vision went, I rode dirt bikes. It was my identity, and it ended when my vision went. Every time I heard about my friends' weekend rides, something in me tightened. That was grief. (I wrote about this stage in [Disability Grief: Why You Grieve a Life You're Still Living](/disability-grief-grieving-a-life-youre-still-living/).)
 
 **4. The Old Story Breaks.** The old picture of who you are, and of your future, no longer fits. This is the "Who am I now?" stage. It can feel like losing your footing, but it's also the first sign that a new story is possible. ([Who Am I Now?](/who-am-i-now-identity-after-disability/) goes deeper on this one.)
 
@@ -40,11 +44,11 @@ At Reinvention Works, we use a framework called The Rebuild Map™. It describes
 
 ## Why moving back a stage isn't failure
 
-Here's the part most people need to hear: moving back is normal.
+A setback can feel like proof you're doing this wrong. It isn't.
 
 A new symptom, a flare, a job change, a birthday, a friend's good news that lands differently than it would have before. Any of these can send you from The Rebuild back to The Reckoning in an afternoon. When my vision went dark again, I didn't slide back one stage. I went all the way back to The Whiteout.
 
-That isn't you undoing your progress. It's a new loss, and the stages respond to it. Each time, you usually move through faster, because you've been there before and you know there's a way out.
+That isn't you undoing your progress. It's a new loss, and the stages respond to it. It can help that you've been there before. You know there's a way out.
 
 You can also stand in two stages at once. I still grieve parts of my old life, and I'm also building a new one. Both can be true in the same week, sometimes the same afternoon.
 
@@ -58,7 +62,7 @@ You don't need a test for this. A few honest questions usually tell you.
 
 **Does the old picture of yourself still fit?** If it doesn't, and nothing has replaced it yet, that's The Old Story Breaks.
 
-**Can you say what you can do now, and what you want, without the worst-case or the wishful version?** If you can, you're in The Honest Inventory or beyond.
+**Can you name what you can do now, and what you want?** Not the worst case, not the wishful one, just the real one. If you can, you're in The Honest Inventory or beyond.
 
 The Rebuild Map is a peer-led educational framework, not a clinical assessment or treatment. If you're struggling to stay safe, or the grief feels like it's swallowing everything, please reach out for real-time support from a professional or a crisis line.
 
@@ -76,7 +80,7 @@ The most useful thing about knowing your stage is knowing what can wait.
 
 ## You're not behind
 
-It took me 14 years to rebuild. I don't say that to scare anyone. I say it because for most of those years, I thought I was failing at something that had a right way to do it. There isn't a right way. There's just where you are now, and the next step from there.
+My own rebuild took years. I don't say that to scare anyone. I say it because for most of that time, I thought I was failing at something that had a right way to do it. There isn't a right way, and there isn't a schedule. There's just where you are now, and the next step from there.
 
 If you're early in all of this, [Somebody Moved the Kitchen: Adjusting to a New Disability](/adjusting-to-a-new-disability/) is a good place to start.
 
@@ -87,3 +91,7 @@ When you're ready to work out your stage and your next step with other people do
 **About the author:** Shay Edmonds is the founder of Reinvention Works and the author of *Stop the Self-Sabotage: You're Not Broken, You're Unfinished.* A former engineer who lost much of his vision to a rare autoimmune condition, he has spent more than a thousand hours coaching adults rebuilding their lives after disability and illness.
 
 ---
+
+**If this is your life, or the life of someone you support,** Reinvention Works helps people rebuild identity and a forward-facing life after disability, illness, or a health event that split things into a before and an after. That's the 3-Day Reinvention Reset, an ongoing community for Reset graduates, and one-on-one coaching. It's built for the person living it, the people who love them, and the professionals who walk alongside them. Reach out any time: **reinventionworksonline.com** · **shay@reinventionworksonline.com**.
+
+*Reinvention Works is peer education, not therapy. If you're struggling to stay safe, you deserve real-time support. In the US, you can call or text the 988 Suicide & Crisis Lifeline, any time.*

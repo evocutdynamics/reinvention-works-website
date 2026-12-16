@@ -30,7 +30,7 @@ The question this article answers: What are the stages of adjusting to a disabil
 
 Internal links:
 - Programs / cohorts: /programs/ (in the article)
-- Group, in the article: /adjusting-to-a-new-disability/ (hub), /disability-grief-grieving-a-life-youre-still-living/, /stages-of-adjustment-to-disability/, /who-am-i-now-identity-after-disability/, /first-move/
+- Group, in the article: /adjusting-to-a-new-disability/ (hub), /disability-grief-grieving-a-life-youre-still-living/, /who-am-i-now-identity-after-disability/, /how-to-accept-a-disability-without-pretending-youre-fine/, /first-move/
 
 Update trigger: no
 
