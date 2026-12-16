@@ -33,6 +33,10 @@ ARTICLES = [
          section="Adjusting to Disability", image="accept-a-disability", next_step="reset",
          alt="Illustration of a camera on a tripod, with a dashed arrow showing it turning toward "
              "a sunrise over green hills and a winding path."),
+    dict(slug="stages-of-adjustment-to-disability", date="2026-12-16", date_label="December 16, 2026",
+         section="Adjusting to Disability", image="stages-of-adjustment", next_step="first-move",
+         alt="Illustration of a winding path with seven stops leading to a rising sun. A dashed arrow "
+             "loops back from the fifth stop to the third before the path continues."),
 ]
 
 e = lambda s: html.escape(s, quote=True)
@@ -44,6 +48,7 @@ NEXT_STEPS = {
 
 # Related reading shown after each article (outside the approved text). The current page is skipped.
 RELATED = [
+    ("/stages-of-adjustment-to-disability/", "The Stages of Adjustment to Disability, and Why They Don't Go in Order"),
     ("/adjusting-to-a-new-disability/", "Somebody Moved the Kitchen: Adjusting to a New Disability"),
     ("/disability-grief-grieving-a-life-youre-still-living/", "Disability Grief: Why You Grieve a Life You're Still Living"),
     ("/how-to-accept-a-disability-without-pretending-youre-fine/", "How to Accept a Disability Without Pretending You're Fine"),
