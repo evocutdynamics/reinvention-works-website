@@ -136,3 +136,21 @@
   }, { rootMargin: "0px 0px -8% 0px" });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* Reset explainer video: load the YouTube (no-cookie) player only when someone presses play.
+   Nothing is requested from YouTube before that. Without JavaScript the link opens YouTube. */
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.video-facade[data-yt]');
+    if(!a)return;
+    e.preventDefault();
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-yt')+'?autoplay=1&rel=0';
+    f.title=a.getAttribute('data-title')||'Video';
+    f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+    f.setAttribute('allowfullscreen','');
+    f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    a.parentNode.replaceChild(f,a);
+    f.focus();
+  });
+})();
