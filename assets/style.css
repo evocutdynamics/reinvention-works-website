@@ -605,3 +605,4 @@ details.more[open] summary{margin-bottom:.8rem}
 .proof-quote.pq-light p,.proof-quote.pq-light figcaption{color:var(--ink)}
 .proof-v2 .proof-quote a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .proof-v2 .wrap>.state-badge{grid-column:1/-1;margin:0}
+.proof-quote.pq-light{margin:1.2rem 0 1.4rem}
