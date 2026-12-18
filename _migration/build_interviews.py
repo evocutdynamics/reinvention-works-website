@@ -116,7 +116,10 @@ EPISODES = [
     dict(
         id=None, show="Succeeding in a Troubled World", hosts=None,
         title="A Changed Life Doesn't Have to Become a Smaller Life: Navigating Identity and Reinvention",
-        date_label="October 22, 2026", upload="2026-10-22", seconds=1375, apple="https://podcasts.apple.com/us/podcast/shay-edmonds-a-changed-life-doesnt-have-to-become/id6818755426?i=1000797706857", spotify="https://open.spotify.com/episode/4zzUIztIBqwhJOHPZ2XRS5",
+        date_label="October 22, 2026", upload="2026-10-22", seconds=1375,
+        # No listen links (2026-12-18): the show is gone from Apple Podcasts (the whole show page,
+        # id6818755426, returns 404) and its Spotify episode (4zzUIztIBqwhJOHPZ2XRS5) is gone too.
+        # No copy found on YouTube. The episode stays listed; add a link back only when one is live.
         summary='What happens after the doctors have done their job and you still have to figure out how to live the rest of your life? A candid, practical conversation about identity and reinvention.',
         clips_ok=False, clips=[]),
 ]
