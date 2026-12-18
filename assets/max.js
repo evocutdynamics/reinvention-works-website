@@ -258,23 +258,35 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  /* On phones the button sits in the site header as its own row instead of floating over the
-     page, so it can never cover a link (Shay, 2026-12-18). Wider screens keep the floating button. */
-  var phone = window.matchMedia ? window.matchMedia("(max-width:640px)") : null;
+  /* The button never floats over the page, so it can never cover a link or a form control
+     (Shay, 2026-12-18). It lives in the site header at every screen size:
+       - phones (640 px and narrower): its own full-width row under the logo and Menu button;
+       - tablets (up to 1180 px, where the Menu button shows): in the header row, just before Menu;
+       - computers: in the header row, after the navigation links.
+     A page without a site header falls back to the old floating button. */
+  var mqPhone = window.matchMedia ? window.matchMedia("(max-width:640px)") : null;
+  var mqMenu = window.matchMedia ? window.matchMedia("(max-width:1180px)") : null;
   function placeLaunch() {
     var header = document.querySelector(".site-header");
-    var dock = !!(phone && phone.matches && header);
-    var parent = dock ? header : document.body;
-    if (launch.parentNode === parent && launch.classList.contains("max-launch-docked") === dock) return;
+    var row = header && header.querySelector(".header-in");
+    var mode = !header || !mqPhone ? "float" : mqPhone.matches || !row ? "row" : mqMenu.matches ? "inline-menu" : "inline-nav";
+    if (launch.getAttribute("data-max-place") === mode && launch.parentNode) return;
     var hadFocus = document.activeElement === launch;
-    launch.classList.toggle("max-launch-docked", dock);
-    if (dock) header.appendChild(launch); else document.body.insertBefore(launch, panel.parentNode === document.body ? panel : null);
+    launch.setAttribute("data-max-place", mode);
+    launch.classList.toggle("max-launch-docked", mode === "row");
+    launch.classList.toggle("max-launch-inline", mode === "inline-menu" || mode === "inline-nav");
+    if (mode === "row") header.appendChild(launch);
+    else if (mode === "inline-menu") row.insertBefore(launch, row.querySelector(".menu-btn"));
+    else if (mode === "inline-nav") row.appendChild(launch);
+    else document.body.insertBefore(launch, panel.parentNode === document.body ? panel : null);
     if (hadFocus) launch.focus();
   }
 
   function start() {
     placeLaunch();
-    if (phone) { if (phone.addEventListener) phone.addEventListener("change", placeLaunch); else if (phone.addListener) phone.addListener(placeLaunch); }
+    [mqPhone, mqMenu].forEach(function (m) {
+      if (m) { if (m.addEventListener) m.addEventListener("change", placeLaunch); else if (m.addListener) m.addListener(placeLaunch); }
+    });
     document.body.appendChild(panel);
     autoBox.checked = !!prefs.auto; rateSel.value = prefs.rate;
     setSize(prefs.size);
