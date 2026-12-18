@@ -565,7 +565,13 @@ details.more[open] summary{margin-bottom:.8rem}
 .max-foot p{margin:0 0 .5em}
 .max-foot-btns{display:flex;flex-wrap:wrap;gap:.5em}
 @media (max-width:640px){
+  /* Phones (2026-12-18): the button no longer floats over the page. max.js moves it into the
+     site header as a full-width row (class max-launch-docked), so it takes its own space and
+     never sits on top of a link or any other content. If a page has no site header it falls
+     back to the floating button below. */
   .max-launch{right:12px;bottom:12px}
+  .max-launch.max-launch-docked{position:static;display:flex;width:100%;justify-content:center;min-height:48px;padding:.7rem 1rem;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;font-size:1.0625rem}
+  .max-launch.max-launch-docked:focus-visible{outline-offset:-5px}
   .max-panel,.max-panel.max-size-large,.max-panel.max-size-largest{inset:0;right:0;bottom:0;width:100%;height:100%;border-radius:0;border:0}
   html.max-open,html.max-open body{overflow:hidden}
 }

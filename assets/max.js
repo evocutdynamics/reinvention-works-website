@@ -258,8 +258,23 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
+  /* On phones the button sits in the site header as its own row instead of floating over the
+     page, so it can never cover a link (Shay, 2026-12-18). Wider screens keep the floating button. */
+  var phone = window.matchMedia ? window.matchMedia("(max-width:640px)") : null;
+  function placeLaunch() {
+    var header = document.querySelector(".site-header");
+    var dock = !!(phone && phone.matches && header);
+    var parent = dock ? header : document.body;
+    if (launch.parentNode === parent && launch.classList.contains("max-launch-docked") === dock) return;
+    var hadFocus = document.activeElement === launch;
+    launch.classList.toggle("max-launch-docked", dock);
+    if (dock) header.appendChild(launch); else document.body.insertBefore(launch, panel.parentNode === document.body ? panel : null);
+    if (hadFocus) launch.focus();
+  }
+
   function start() {
-    document.body.appendChild(launch);
+    placeLaunch();
+    if (phone) { if (phone.addEventListener) phone.addEventListener("change", placeLaunch); else if (phone.addListener) phone.addListener(placeLaunch); }
     document.body.appendChild(panel);
     autoBox.checked = !!prefs.auto; rateSel.value = prefs.rate;
     setSize(prefs.size);

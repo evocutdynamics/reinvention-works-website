@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """
-Reinvention Works - SEO guard. Runs on every Netlify build (see netlify.toml) BEFORE go_live.py.
+Reinvention Works - SEO guard. Runs on every Netlify build (see netlify.toml), as the last build step.
 If any check fails, the build stops and the live site stays as it was.
 
 Rule (Shay, 2026-11-30): every update must keep SEO, keywords and site data intact,
 so the site only ever gets stronger in search.
 
 What it checks:
-  1. Every page on disk is in sitemap.xml, and every sitemap address has a page.
+  1. Every page that search engines may index is in sitemap.xml, and every sitemap address
+     has a page. Pages marked noindex (for example /snapshot/, which is private) must NOT
+     be in sitemap.xml: listing one fails the build. A page counts as noindex when
+     netlify.toml sends "X-Robots-Tag: noindex" for its address, or when it carries its own
+     robots meta tag with noindex (the sitewide staging tag that go_live.py removes at
+     launch does not count).
   2. Every page has: one <h1>, a <title> (max 65 characters), a meta description
      (50-160 characters), a canonical link to its own address, an Open Graph image,
      a lang attribute, and structured data (JSON-LD) that parses.
@@ -52,6 +57,47 @@ def meta(t, attr, name):
     m = re.search(r'<meta\s+%s="%s"\s+content="([^"]*)"' % (attr, re.escape(name)), t) or \
         re.search(r'<meta\s+content="([^"]*)"\s+%s="%s"' % (attr, re.escape(name)), t)
     return html.unescape(m.group(1)).strip() if m else None
+
+
+# The sitewide staging tag on every page; go_live.py removes it in production, so it does
+# not mark a page as private. Keep this in step with ROBOTS_META in go_live.py.
+STAGING_ROBOTS = "noindex, nofollow"
+
+
+def header_rules():
+    """[[headers]] blocks in netlify.toml as (for, {header: value}) pairs."""
+    if tomllib:
+        return [(h.get("for", ""), h.get("values", {})) for h in tomllib.load(open("netlify.toml", "rb")).get("headers", [])]
+    out = []
+    for blk in re.split(r"^\[\[headers\]\]", open("netlify.toml").read(), flags=re.M)[1:]:
+        blk = re.split(r"^\[\[", blk, flags=re.M)[0]
+        f = re.search(r'^\s*for\s*=\s*"([^"]*)"', blk, re.M)
+        if f:
+            vals = dict(re.findall(r'^\s*([A-Za-z0-9-]+)\s*=\s*"((?:[^"\\]|\\.)*)"', blk, re.M))
+            vals.pop("for", None)
+            out.append((f.group(1), vals))
+    return out
+
+
+def noindex_pages(P):
+    """Pages deliberately kept out of search: {path: reason}."""
+    out = {}
+    for pattern, values in header_rules():
+        tag = next((v for k, v in values.items() if k.lower() == "x-robots-tag"), "")
+        if "noindex" not in str(tag).lower() or pattern in ("/*", "/"):
+            continue
+        for path in P:
+            hit = path.startswith(pattern[:-1]) if pattern.endswith("*") else path.rstrip("/") == pattern.rstrip("/")
+            if hit:
+                out[path] = f'netlify.toml sends "X-Robots-Tag: {tag}" for {pattern}'
+    for path, t in P.items():
+        for tag in re.findall(r"<meta\b[^>]*>", t):
+            if re.search(r'name="robots"', tag, re.I):
+                c = re.search(r'content="([^"]*)"', tag)
+                c = c.group(1).strip() if c else ""
+                if "noindex" in c.lower() and c != STAGING_ROBOTS:
+                    out.setdefault(path, f'the page has <meta name="robots" content="{c}">')
+    return out
 
 
 def facts(t):
@@ -111,8 +157,12 @@ def main():
 
     # sitemap
     sm = set(re.sub(r"https?://[^/]+", "", u) for u in re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read()))
-    for p in sorted(set(P) - sm):
+    private = noindex_pages(P)
+    for p in sorted(set(P) - sm - set(private)):
         errors.append(f"{p}: page is missing from sitemap.xml")
+    for p in sorted(sm & set(private)):
+        errors.append(f"sitemap.xml lists {p}, but that page is marked noindex ({private[p]}). "
+                      f"Take it out of sitemap.xml: a noindex page must never be listed")
     for p in sorted(sm - set(P)):
         errors.append(f"sitemap.xml lists {p}, but that page does not exist")
 
@@ -187,7 +237,8 @@ def main():
         for e in errors:
             print(" - " + e)
         sys.exit(1)
-    print(f"SEO guard: all checks passed on {len(P)} pages.")
+    note = f" ({len(private)} noindex page(s) kept out of the sitemap: {', '.join(sorted(private))})" if private else ""
+    print(f"SEO guard: all checks passed on {len(P)} pages.{note}")
 
 
 if __name__ == "__main__":
