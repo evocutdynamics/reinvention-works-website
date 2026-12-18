@@ -612,3 +612,8 @@ details.more[open] summary{margin-bottom:.8rem}
 .quote-row .proof-quote{margin:0}
 @media (max-width:760px){.quote-row{grid-template-columns:1fr}}
 .proof-quote.pq-light{padding:16px 20px;border-radius:var(--r)}
+.state-badge.sb-light:focus-visible{outline:4px solid var(--teal-ink);outline-offset:3px}
+.proof-compact{padding:26px 0}
+.proof-compact .wrap{grid-template-columns:1fr}
+.org-quote{max-width:46rem;margin:0 0 1.2rem}
+a.btn[href^="mailto:"]{white-space:normal;overflow-wrap:anywhere;text-align:center;max-width:100%}
