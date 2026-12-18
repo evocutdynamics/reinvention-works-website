@@ -171,3 +171,68 @@
     f.focus();
   });
 })();
+
+/* 2026-12-18 "Listen to this article". Adds a Listen button to every article and guide. It reads the
+   article aloud with the visitor's own device voice (the browser's built-in speech), the same way Max
+   reads answers aloud. Privacy: only voices stored on the device are used, so no article text is sent
+   to any outside service. If the device has no such voice, no button is shown. */
+(function () {
+  var body = document.querySelector(".article-body");
+  var meta = document.querySelector(".article-meta");
+  if (!body || !meta || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+  var synth = window.speechSynthesis, queue = [], idx = 0, state = "idle", built = false;
+  function voice() {
+    var vs = synth.getVoices() || [];
+    var en = vs.filter(function (v) { return /^en/i.test(v.lang) && v.localService; });
+    return en.filter(function (v) { return /en-US/i.test(v.lang); })[0] || en[0] || null;
+  }
+  function parts() {
+    var out = [], title = document.querySelector("h1");
+    if (title) out.push(title.textContent.trim());
+    body.querySelectorAll("p,li,h2,h3,h4,blockquote").forEach(function (n) {
+      if (n.closest("aside,nav,figure,.listen-bar") || (n.tagName !== "LI" && n.querySelector("p"))) return;
+      var t = n.textContent.replace(/\s+/g, " ").trim();
+      if (!t) return;
+      /* Short pieces keep the browser's speech from cutting out part-way through long passages. */
+      (t.match(/[^.!?]+[.!?]+["')\u201d\u2019]*\s*|[^.!?]+$/g) || [t]).forEach(function (sn) {
+        sn = sn.trim(); if (!sn) return;
+        var last = out.length ? out[out.length - 1] : "";
+        if (last && (last + " " + sn).length < 220 && out._open) out[out.length - 1] = last + " " + sn;
+        else { out.push(sn); out._open = true; }
+      });
+      out._open = false;
+    });
+    return out;
+  }
+  function build() {
+    if (built || !voice()) return;
+    built = true;
+    var bar = document.createElement("div"); bar.className = "listen-bar";
+    var play = document.createElement("button"); play.type = "button"; play.className = "btn btn-ghost listen-btn";
+    var stop = document.createElement("button"); stop.type = "button"; stop.className = "btn btn-ghost listen-btn"; stop.textContent = "Stop"; stop.hidden = true;
+    var status = document.createElement("span"); status.className = "sr-only"; status.setAttribute("role", "status");
+    function label() { play.textContent = state === "playing" ? "Pause" : state === "paused" ? "Resume" : "Listen to this article"; stop.hidden = state === "idle"; }
+    function next() {
+      if (state !== "playing") return;
+      if (idx >= queue.length) { state = "idle"; idx = 0; label(); status.textContent = "Finished reading."; return; }
+      var u = new SpeechSynthesisUtterance(queue[idx]), v = voice();
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+      u.onend = function () { if (state === "playing") { idx++; next(); } };
+      u.onerror = function () { if (state === "playing") { idx++; next(); } };
+      synth.speak(u);
+    }
+    play.addEventListener("click", function () {
+      if (state === "idle") { queue = parts(); idx = 0; synth.cancel(); state = "playing"; status.textContent = "Reading aloud."; next(); }
+      else if (state === "playing") { state = "paused"; synth.cancel(); status.textContent = "Paused."; }
+      else { state = "playing"; status.textContent = "Reading aloud."; next(); }
+      label();
+    });
+    stop.addEventListener("click", function () { state = "idle"; idx = 0; synth.cancel(); label(); status.textContent = "Stopped."; play.focus(); });
+    window.addEventListener("pagehide", function () { synth.cancel(); });
+    label(); bar.appendChild(play); bar.appendChild(stop); bar.appendChild(status);
+    meta.parentNode.insertBefore(bar, meta.nextSibling);
+  }
+  build();
+  if (!built && synth.addEventListener) synth.addEventListener("voiceschanged", build);
+  if (!built) setTimeout(build, 1500);
+})();

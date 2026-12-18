@@ -16,7 +16,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "netlify" / "functions" / "max" / "knowledge.mjs"
 PAGES = ["faq", "reset", "programs", "first-move", "snapshot", "discovery-call", "organizations",
          "referral-partnership", "about", "contact", "speaking", "book",
-         "refund-cancellation-policy", "accessibility-statement"]
+         "refund-cancellation-policy", "accessibility-statement",
+         "where-to-find-help-after-disability"]
 SKIP = {"script", "style", "noscript", "svg", "iframe", "nav", "form", "button"}
 BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "dt", "dd", "summary", "tr", "br", "section", "div", "blockquote"}
 

@@ -40,6 +40,7 @@ Key facts:
 ## Optional
 - [Who Am I Now? Rebuilding Your Identity After Vision Loss or Disability](https://reinvention-works-website.netlify.app/who-am-i-now-identity-after-disability/): Shay Edmonds' step-by-step guide to identity after acquired disability.
 - [Resources](https://reinvention-works-website.netlify.app/resources/): 40 articles on identity, capacity, burnout, self-protection and rebuilding after life-altering change.
+- [Where to Find Help After a Disability](https://reinvention-works-website.netlify.app/where-to-find-help-after-disability/): Free United States services from government agencies and national nonprofits: state vocational rehabilitation, centers for independent living, the Job Accommodation Network, APH ConnectCenter, the Stroke Family Warmline, 211 and 988.
 - [Contact](https://reinvention-works-website.netlify.app/contact/)
 - [Accessibility Statement](https://reinvention-works-website.netlify.app/accessibility-statement/)
 - [Privacy Policy](https://reinvention-works-website.netlify.app/privacy-policy/)
