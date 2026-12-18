@@ -635,3 +635,6 @@ a.btn[href^="mailto:"]{white-space:normal;overflow-wrap:anywhere;text-align:cent
 .join-cta{margin:1.1rem 0 1.6rem}
 .rr-cta{margin:1rem 0 0}
 .signup-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.2rem;margin:2rem 0}
+/* GoHighLevel's resize script briefly sets the form frame to a few pixels tall while the form loads.
+   Keep a real height so the form area never looks empty or collapsed. */
+.join-form iframe{min-height:900px}
