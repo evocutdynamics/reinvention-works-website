@@ -30,6 +30,23 @@
   document.querySelectorAll('a[href*="' + FORM_HOST + '"]').forEach(function (a) { a.href = withTags(a.getAttribute("href")); });
 })();
 
+/* 2026-12-18 Sign-up form safety net. GoHighLevel's form_embed.js hides the sign-up frame (moves it
+   off screen) until the form reports that it has loaded. If that report never arrives, the form would
+   stay invisible. So: a few seconds after the page loads, any sign-up frame that is still hidden is shown
+   again at its fallback height. The frames must also stay loading="eager": a lazy frame that has been
+   moved off screen never loads, so it never reports, so it never comes back. */
+(function () {
+  function reveal() {
+    document.querySelectorAll('.join-form iframe').forEach(function (f) {
+      var st = f.style;
+      if (st.visibility === "hidden" || st.opacity === "0" || st.left === "-9999px") {
+        ["opacity", "visibility", "pointer-events", "left", "position"].forEach(function (k) { st.removeProperty(k); });
+      }
+    });
+  }
+  window.addEventListener("load", function () { setTimeout(reveal, 5000); setTimeout(reveal, 12000); });
+})();
+
 /* Reinvention Works — nav toggle + newsletter pop-up (First Move GHL form). Storage wrapped in try/catch. */
 (function () {
   var FORM = "https://api.reinventionworksonline.com/widget/form/5P9QEHNjigDUcJymygdV";
