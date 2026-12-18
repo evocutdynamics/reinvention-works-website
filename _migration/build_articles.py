@@ -49,7 +49,7 @@ NEXT_STEPS = {
 # Sign-up button shown after every article (Shay, 2026-12-18: a sign-up button wherever the program
 # is offered). It sits outside the approved article text and goes straight to the form on /reset/.
 SIGNUP_CTA = ('<p class="callout signup-cta"><strong>Free founding seats in the 3-Day Reinvention Reset&trade;.</strong> '
-              '<a class="btn btn-primary" href="/reset/#signup-form">Claim your free seat</a></p>')
+              '<a class="btn btn-primary" href="/reset/#join">Claim your free seat</a></p>')
 
 # Related reading shown after each article (outside the approved text). The current page is skipped.
 RELATED = [

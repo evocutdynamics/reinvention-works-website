@@ -627,8 +627,11 @@ a.btn[href^="mailto:"]{white-space:normal;overflow-wrap:anywhere;text-align:cent
 .counselor-steps ol{padding-left:0}
 .counselor-steps li{margin:.6rem 0}
 
-/* Sign-up buttons wherever the Reset is offered (Dec 18, 2026). #signup-form is the form on /reset/ and /free-reset/. */
-#signup-form{scroll-margin-top:150px}
+/* Sign-up buttons wherever the Reset is offered (Dec 18, 2026). "#join" is now the sign-up FORM itself on
+   /reset/ and /free-reset/ (it used to be the top of the whole section), so every "Claim your free seat"
+   link, old or new, lands on the form. The margin keeps the form clear of the sticky header. */
+.join-form#join{scroll-margin-top:140px}
+@media(min-width:901px){.join-form#join{scroll-margin-top:230px}}
 .join-cta{margin:1.1rem 0 1.6rem}
 .rr-cta{margin:1rem 0 0}
 .signup-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.2rem;margin:2rem 0}
