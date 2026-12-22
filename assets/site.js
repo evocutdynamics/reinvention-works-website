@@ -172,6 +172,27 @@
   });
 })();
 
+/* 2026-12-22 Participant story video (Reset page). A standard HTML5 player with a clearly labelled
+   play button. The video file is not requested until someone presses play (preload="none").
+   Without JavaScript the browser's own controls are used. */
+(function(){
+  var v=document.querySelector('video.story-player');
+  if(!v)return;
+  var b=v.parentNode.querySelector('button.story-play');
+  if(!b)return;
+  v.removeAttribute('controls');
+  b.hidden=false;
+  b.addEventListener('click',function(){
+    v.setAttribute('controls','');
+    v.setAttribute('tabindex','0');
+    b.hidden=true;
+    v.focus();
+    var p=v.play();
+    if(p&&p.catch)p.catch(function(){});
+    if(window.gtag)window.gtag('event','video_play',{video_title:v.getAttribute('data-title')||'Video'});
+  });
+})();
+
 /* 2026-12-18 "Listen to this article". Adds a Listen button to every article and guide. It reads the
    article aloud with the visitor's own device voice (the browser's built-in speech), the same way Max
    reads answers aloud. Privacy: only voices stored on the device are used, so no article text is sent

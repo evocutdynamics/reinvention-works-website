@@ -602,6 +602,12 @@ details.more[open] summary{margin-bottom:.8rem}
 .video-play::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:clamp(11px,2vw,18px) 0 clamp(11px,2vw,18px) clamp(17px,3vw,28px);border-color:transparent transparent transparent #fff}
 .video-facade:hover .video-play,.video-facade:focus-visible .video-play{background:var(--teal-ink)}
 .video-facade:focus-visible{outline:4px solid var(--gold);outline-offset:-4px}
+/* Participant story video on the Reset page (Dec 22, 2026). Self-hosted MP4, loaded only on play. */
+.story-video{margin:0}
+.video-frame video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0b1b33}
+button.story-play{width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+button.story-play[hidden]{display:none}
+.story-play .video-play{left:50%;top:50%}
 /* State-contracted badge (Oklahoma DRS, Dec 2026) */
 .state-badge{display:inline-flex;align-items:center;gap:14px;margin:1.1rem 0 .4rem;padding:12px 18px 12px 14px;border:2px solid var(--gold);border-radius:10px;background:rgba(27,54,93,.55);color:#fff;text-decoration:none;max-width:100%}
 .state-badge .sb-icon{width:44px;height:44px;flex:0 0 44px;color:var(--gold)}
