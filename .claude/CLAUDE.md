@@ -7,7 +7,7 @@ in search setup as a bug, never as a side effect.
 ## Before you change anything
 - Read `_migration/seo_baseline.json`: it holds each page's title, meta description and
   main heading (H1). These carry the site's keywords.
-- Shay is legally blind and uses a screen reader. Accessibility must stay at 100.
+- Shay has low vision and uses a screen reader. Accessibility must stay at 100.
 
 ## Rules
 1. **Never change a title, meta description, H1 or web address by accident.** If a change
